@@ -1,0 +1,125 @@
+{% extends "admin/main.html" %}
+{% load static %}
+
+{% block title %}Admin - {{ title }}{% endblock %}
+
+{% block main %}
+<div id="main-content">
+    <div class="block-header">
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>Gestion des Bailleurs - {{ title }}</h2>
+            </div>
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
+                    <li class="breadcrumb-item active"><a href="{% url 'admin_partenaires' %}">Bailleurs</a></li>
+                </ul>
+                <a href="{% url 'create_partenaire' %}" class="btn btn-primary">Nouveau Bailleur</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        {% if title == 'Bailleurs' %}
+        <!-- Vue Liste des bailleurs -->
+        <div class="row clearfix">
+            <div class="col-lg-12 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Bailleurs
+                            <small>Vue d'ensemble de tous les bailleurs</small>
+                        </h2>
+                    </div>
+                    <div class="body">
+                        <div class="table-responsive">
+                            <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1">
+                                <thead>
+                                    <tr>
+                                        <th>Logo</th>
+                                        <th>Nom</th>
+                                        <th>Lien</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for bailleur in bailleurs %}
+                                    <tr>
+                                        <td><img src="{{ bailleur.logo.url }}" alt="{{ bailleur.nom }}" style="height: 50px;"></td>
+                                        <td>{{ bailleur.nom }}</td>
+                                        <td>{{ bailleur.lien }}</td>
+                                        <td>
+                                            <a href="{{ bailleur.lien }}" class="btn btn-success btn-sm">Visiter</a>
+                                            <a href="{% url 'edit_partenaire' bailleur.id %}" class="btn btn-info btn-sm">Modifier</a>
+                                            <a href="{% url 'delete_partenaire' bailleur.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Voulez-vous vraiment supprimer ?')">Supprimer</a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="3" class="text-center">Aucun bailleur disponible</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% elif title == 'Create' %}
+        <!-- Vue Création d'un bailleur -->
+        <div class="row clearfix">
+            <div class="col-lg-6 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Créer un nouveau bailleur</h2>
+                    </div>
+                    <div class="body">
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        </form>
+                        {% if submitted %}
+                            <div class="alert alert-success mt-3">Le bailleur a été créé avec succès.</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% elif title == 'Edit' %}
+        <!-- Vue Modification d'un bailleur -->
+        <div class="row clearfix">
+            <div class="col-lg-6 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Modifier le bailleur</h2>
+                    </div>
+                    <div class="body">
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                            <a href="{% url 'admin_partenaires' %}" class="btn btn-warning">Annuler</a>
+                        </form>
+                        {% if submitted %}
+                            <div class="alert alert-success mt-3">Le bailleur a été mis à jour avec succès.</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% elif title == 'Delete' %}
+        <!-- Vue Suppression d'un bailleur -->
+        <div class="alert alert-danger">
+            <h4>Suppression d'un bailleur</h4>
+            <p>Le bailleur a été supprimé avec succès.</p>
+            <a href="{% url 'bailleurs' %}" class="btn btn-primary">Retour à la liste des bailleurs</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

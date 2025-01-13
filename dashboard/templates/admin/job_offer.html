@@ -1,0 +1,450 @@
+{% extends "admin/main.html" %}
+
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}Admin-Recrutements{% endblock %}
+
+{% block main %}
+{% if title == 'Offres' %}
+<div id="main-content">
+    <div class="block-header">
+        {% if cat == 'Offre' %}
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>Offres et Appel d'offre</h2>
+            </div>
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'admin_job_offers' %}">Offres</a>
+                    </li>
+                </ul>
+                <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary">Créer une offre</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>Campagne pour volontaires</h2>
+              </div>
+              <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+                  </li>
+                  <li class="breadcrumb-item">
+                    <a href="{% url 'admin_volontaires' %}">Campagnes</a>
+                  </li>
+                </ul>
+                <a href="{% url 'create_volontaire' %}" class="btn btn-sm btn-primary">Creer une campagne</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <div class="container-fluid">
+        <div class="row clearfix">
+            <div class="col-lg-12 col-md-12 left-box">
+                {% for offer in offers %}
+                <div class="card">
+                    <div class="body">                    
+                        <div class="content">
+                            <h4 class="title">{{ offer }}</h4>
+                            <p class="date">
+                                <small>{{ offer.dateEmission }}</small> || {{ offer.candidatures.count }} candidatiures
+                            </p>
+                            <p class="text">{{ offer.description|safe|truncatechars:400 }}</p>
+                            {% if cat == 'Offre' %}
+                            <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_job_offer' offer.id %}"></a>
+                            <a class="btn btn-warning icon-note mx-1" href="{% url 'job_offer_update' offer.id %}"></a>
+                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}"></a>
+                            {% else %}
+                            <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_volontaire' offer.id %}"></a>
+                            <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_volontaire' offer.id %}"></a>
+                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_volontaire' offer.id %}"></a>
+                            {% endif %}
+                        </div>
+                    </div>                        
+                </div>
+                {% empty %}
+                <div class="alert alert-warning">
+                    <p>Aucune offre n'est disponible</p>
+                </div>
+                {% endfor %}
+                                        
+                <ul class="pagination pagination-primary">
+                    {% if offers.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ offers.previous_page_number }}">Previous</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <a class="page-link" href="javascript:void(0);">Previous</a>
+                        </li>
+                    {% endif %}
+        
+                    {% for num in offers.paginator.page_range %}
+                        {% if offers.number == num %}
+                            <li class="page-item active">
+                                <a class="page-link" href="javascript:void(0);">{{ num }}</a>
+                            </li>
+                        {% elif num > offers.number|add:-3 and num < offers.number|add:3 %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+        
+                    {% if offers.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ offers.next_page_number }}">Next</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <a class="page-link" href="javascript:void(0);">Next</a>
+                        </li>
+                    {% endif %}
+                </ul>               
+            </div>
+        </div>
+
+    </div>
+</div>
+{% elif title == 'Offre' or title == 'Candidatures' or title == 'Candidature' %}
+<div id="main-content">
+    <div class="block-header">
+        {% if cat == 'Offre' %}
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>{{ offer.nom }}</h2>
+            </div>            
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'admin_job_offers' %}">Offres</a></li>
+                    <li class="breadcrumb-item active">{{ offer.poste|truncatechars:10 }} </li>
+                </ul>
+                <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary" title="">Nouvel offre</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>{{ offer.nom }}</h2>
+            </div>            
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'admin_volontaires' %}">Campagnes</a></li>
+                    <li class="breadcrumb-item active">{{ offer.poste|truncatechars:10 }} </li>
+                </ul>
+                <a href="{% url 'create_volontaire' %}" class="btn btn-sm btn-primary" title="">Nouvelle Campagne</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <div class="container-fluid">
+        {% if title == 'Offre' %}
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12 left-box">
+                <div class=""  id="offer-list"></div>
+                <div class="card single_post2">
+                    <div class="body">                    
+                        <div class="content" style="padding: 0 !important;">
+                            <h4 class="title">
+                                {{ offer.poste }}
+                            </h4>
+                            {% if offer.archive %}
+                            <small class="text-black btn-secondary p-2">ARCHIVEE</small>
+                            {% endif %}
+                            <p class="date">
+                                <small>{{ offer.dateEmission|date:"d/m/Y" }}</small>
+                            </p>
+                            <p class="text">{{ offer.description|safe }}</p>
+                            <hr>
+                            <p><strong>Critéres</strong></p>
+                            <p class="criteres">{{ offer.criteres|safe }}</p>
+                            
+                            {% if offer.document %}
+                            <hr>
+                            <p>
+                                Cliquez ici pour télécharger le dossier: 
+                                <a href="{{ offer.document.url }}" class="mb-2 btn btn-secondary"><i class="fa fa-download" ></i></a>
+                            </p>
+                            {% endif %}
+                            <hr>
+                            <p class="questions">
+                                <strong>Questions:</strong> 
+                                <ol>
+                                    {% for question in questions %}
+                                    <li>{{ question.question }}</li>
+                                    {% endfor %}
+                                </ol>
+                            </p>
+                        </div>
+                    </div>
+                                           
+                </div>
+
+                <div class="card">
+                    <div class="header">
+                        <a href="{% url 'admin_job_submission_offer' offer.id %}"><h2>Candidatures</h2></a>
+                    </div>
+                    <div class="body">
+                        <ul class="comment-reply list-unstyled">
+                            {% for com in candidatures %}
+                            <li class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="text-box">
+                                    <h5 class="mb-1">{{ com.name }}</h5>
+                                    <p class="text-muted mb-1">{{ com.email }}</p>
+                                </div>
+                                <span class="badge {% if com.status == 'En attente' %}badge-warning{% elif com.status == 'Accepté' %}badge-success{% else %}badge-danger{% endif %}">
+                                    {{ com.status }}
+                                </span>
+                                {% if com.status == 'En attente' %}
+                                    <div>
+                                        <a href="{% url 'accepter_candidature' com.id %}" class="btn btn-success btn-sm mr-1">Accepter</a>
+                                        <a href="{% url 'refuser_candidature' com.id %}" class="btn btn-danger btn-sm">Refuser</a>
+                                    </div>
+                                {% endif %}
+                            </li>                            
+                            {% empty %}
+                            Pas de Candidatures assignés à cet offre !
+                            {% endfor %}
+                        </ul>                                        
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12 right-box">
+                <div class="card">
+                    <div class="header">
+                        <h2>Actions Disponibles</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
+                            {% if cat == 'Offre' %}
+                            {% if offer.archive == False %}
+                            <a href="{% url 'job_offer_archive' offer.id %}" class="mb-2 btn btn-secondary">Archiver l'offre</a>
+                            {% endif %}
+                            <a href="{% url 'job_offer_update' offer.id %}" class="mb-2 btn btn-warning">Modifier l'offre</a>
+                            <a href="{% url 'job_offer_delete' offer.id %}" class="mb-2 btn btn-danger">Effacer l'offre</a>
+                            {% else %}
+                            {% if offer.archive == False %}
+                            <a href="{% url 'archive_volontaire' offer.id %}" class="mb-2 btn btn-secondary">Archiver la campagne</a>
+                            {% endif %}
+                            <a href="{% url 'edit_volontaire' offer.id %}" class="mb-2 btn btn-warning">Modifier la campagne</a>
+                            <a href="{% url 'delete_volontaire' offer.id %}" class="mb-2 btn btn-danger">Effacer la campagne</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Trier les candidatures</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
+                            <a href="{% url 'refuse_submissions' offer.id %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
+                            <a href="{% url 'accept_submissions' offer.id %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
+                            <a href="{% url 'attente_submissions' offer.id %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% elif title == 'Candidatures' %}
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12 left-box">
+                <div class="card">
+                    <div class="header">
+                        <h2>Les candidatures
+                            <small>Un aperçu complet des candidatures pour l'offre: {{ offre }}</small>
+                        </h2>
+                        <ul class="header-dropdown dropdown dropdown-animated scale-left">
+                            <li>
+                                <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a href="javascript:void(0);">Télécharger la liste</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="body">
+                        <div class="table-responsive">
+                            <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                                <div id="DataTables_Table_1_filter" class="dataTables_filter"></div>
+                                <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                                    <thead>
+                                        <tr role="row">
+                                            <th>Nom</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for submission in submissions %}
+                                        <tr role="row">
+                                            <td>{{ submission.name }}</td>
+                                            <td>{{ submission.date }}</td>
+                                            <td>
+                                                <span class="badge {% if submission.status == 'En attente' %}badge-warning{% elif submission.status == 'Accepté' %}badge-success{% else %}badge-danger{% endif %}">
+                                                    {{ submission.status }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a href="{% url 'admin_job_submission' submission.id %}" class="btn btn-success btn-sm icon-eye"></a>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="5">Aucune candidature disponible</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                                <div class="dataTables_info" id="DataTables_Table_1_info" role="status" aria-live="polite"></div>
+                                <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_1_paginate">
+                                  <ul class="pagination"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="col-lg-4 col-md-12 right-box">
+                <div class="card">
+                    <div class="header">
+                        <h2>Trier les candidatures</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
+                            <a href="{% url 'refuse_submissions' offre.id %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
+                            <a href="{% url 'accept_submissions' offre.id %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
+                            <a href="{% url 'attente_submissions' offre.id %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12 left-box">
+                <div class="" id="submission-detail"></div>
+                <div class="container">
+                    <div class="card p-4">
+                        <div class="card-body">
+                            <!-- Job Offer Title -->
+                            <h4 class="card-title mb-3">{{ submission.jobOffer.poste }}</h4>
+                            <p class="card-subtitle text-muted mb-4">
+                                <small>Date de soumission: {{ submission.date }}</small>
+                            </p>
+                
+                            <!-- Candidate Details -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <p><strong>Nom:</strong> {{ submission.nom }}</p>
+                                    <p><strong>Prénom:</strong> {{ submission.prenom }}</p>
+                                    <p><strong>Postnom:</strong> {{ submission.postnom }}</p>
+                                    <p><strong>Email:</strong> {{ submission.email }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Téléphone:</strong> {{ submission.phone_number }}</p>
+                                    <p><strong>Pays:</strong> {{ submission.pays.name }}</p>
+                                    <p><strong>Adresse:</strong> {{ submission.adresse }}</p>
+                                    <p><strong>Date de Naissance:</strong> {{ submission.dateNaissance }}</p>
+                                </div>
+                            </div>
+                
+                            <!-- Document -->
+                            <div class="mb-4">
+                                <p><strong>Document:</strong> 
+                                    {% if submission.document %}
+                                        {{ submission.document.name|file_name }}    
+                                        <a href="{{ submission.document.url }}" class="download-button" download>
+                                            <i class="fa fa-download"></i> 
+                                        </a>
+                                    {% else %}
+                                        Aucune pièce jointe
+                                    {% endif %}
+                                </p>
+                            </div>
+                
+                            <!-- Answers -->
+                            <div class="mb-4">
+                                <p><strong>Réponses:</strong></p>
+                                <ul class="list-unstyled">
+                                    {% for item in answer %}
+                                        <li class="mb-2">
+                                            <strong>{{ item.question }}:</strong>
+                                            <div class="bg-light p-2 rounded border">
+                                                <p>{{ item.answer }}</p>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                
+                            <!-- Status -->
+                            <div class="mb-4">
+                                <p><strong>Statut:</strong> 
+                                    <span class="badge {% if submission.status == 'En attente' %}bg-warning text-dark{% elif submission.status == 'Accepté' %}bg-success text-white{% else %}bg-danger text-white{% endif %}">
+                                        {{ submission.status }}
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>                
+            </div>
+            <div class="col-lg-4 col-md-12 right-box">
+                <div class="card">
+                    <div class="header">
+                        <h2>Actions Disponibles</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
+                            {% if submission.status == 'En attente'%}
+                            <a href="{% url 'accepter_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-success">Accepter la candidature</a>
+                            <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
+                            {% elif submission.status == 'Accepté' %}
+                            <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
+                            <a href="{% url 'attente_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-warning">Mettre en attente</a>
+                            {% elif submission.status == 'Refusé' %}
+                            <a href="{% url 'accepter_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-success">Accepter la candidature</a>
+                            <a href="{% url 'attente_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-warning">Mettre en attente</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Trier les candidatures</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
+                            <a href="{% url 'refuse_submissions' submission.jobOffer.id %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
+                            <a href="{% url 'accept_submissions' submission.jobOffer.id %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
+                            <a href="{% url 'attente_submissions' submission.jobOffer.id %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

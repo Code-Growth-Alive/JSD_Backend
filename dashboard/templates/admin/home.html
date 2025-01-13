@@ -1,0 +1,425 @@
+{% extends "admin/main.html" %}
+
+{% load static %}
+
+{% block title %}Admin{% endblock %}
+
+{% block main %}
+
+<div id="main-content">
+    <div class="block-header">
+      <div class="row clearfix">
+        <div class="col-md-6 col-sm-12">
+          <h2>Dashboard</h2>
+        </div>
+        <div class="col-md-6 col-sm-12 text-right">
+          <ul class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+            </li>
+            <li class="breadcrumb-item active">Dashboard</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  
+    <div class="container-fluid">
+      <div class="row clearfix">
+        <div class="col-lg-12">
+          <div class="card text-center">
+            <div class="body">
+              <div class="row clearfix">
+                <div class="col-lg-3 col-md-3 col-6">
+                  <a href="{% url 'admin_partenaires' %}">
+                    <div class="body">
+                      <i class="fa fa-users fa-2x"></i>
+                      <h4>{{ bailleurs_number }}</h4>
+                      <span>Bailleurs</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-lg-3 col-md-3 col-6">
+                  <a href="{% url 'admin_projets' %}">
+                    <div class="body">
+                      <i class="fa fa-list fa-2x"></i>
+                      {% if projects_number %}
+                      <h4>{{ projects_number }}</h4>
+                      {% else %}
+                      <h4>0</h4>
+                      {% endif %}
+                      <span>Projets</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-lg-3 col-md-3 col-6">
+                  <a href="{% url 'admin_blog' %}">
+                    <div class="body">
+                      <i class="fa fa-book fa-2x"></i>
+                      {% if articles_number != 0 %}
+                      <h4>{{ articles_number }}</h4>
+                      {% else %}
+                      <h4>0</h4>
+                      {% endif %}
+                      <span>Articles</span>
+                    </div>
+                  </a>
+                </div>
+                <div class="col-lg-3 col-md-3 col-6">
+                  <div class="body">
+                    <i class="fa fa-user fa-2x"></i>
+                    {% if candidatures %}
+                    <h4>{{ candidatures }}</h4>
+                    {% else %}
+                    <h4>0</h4>
+                    {% endif %}
+                    <span>Candidatures</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+          
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="header">
+            <h2>Les articles<small> Un aperçu complet des article dans JSD Grand Lac</small></h2>
+            <ul class="header-dropdown dropdown dropdown-animated scale-left">
+              <li>
+                <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+              </li>
+              <li>
+                <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+              </li>
+              <li class="dropdown">
+                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a href="javascript:void(0);">Télécharger la liste</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="body">
+            <div class="table-responsive">
+              <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="dt-buttons"></div>
+                <div id="DataTables_Table_1_filter" class="dataTables_filter">
+                </div>
+                <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                  <thead>
+                    <tr role="row">
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Titre: activate to sort column ascending" style="width: 150.344px">Titre</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Catégories: activate to sort column ascending" style="width: 246.031px">Catégories</th>
+                      <th class="sorting_desc" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Likes: activate to sort column ascending" aria-sort="descending" style="width: 106.719px">Likes</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Commentaires: activate to sort column ascending" style="width: 47.3906px">Commentaires</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Pub. date: activate to sort column ascending" style="width: 105.344px">Pub. date</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
+                    </tr>
+                  </thead>
+                  
+                  <tbody>
+                    {% for article in articles %}
+                    <tr role="row" class="odd">
+                      <td class="sorting_1">{{ article.title|truncatechars:40 }}</td>
+                      <td class="sorting_1">{{ article.categories }}</td>
+                      <td class="">{{ article.likes }}</td>
+                      {% if article.get_comment_count %}
+                      <td>{{ article.get_comment_count }}</td>
+                      {% else %}
+                      <td>0</td>
+                      {% endif %}
+                      <td>{{ article.created_at.date }}</td>
+                      <td>
+                        <a href="{% url 'admin_article' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
+                        <a href="{% url 'edit_article' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
+                        <a href="{% url 'delete_article' article.id %}" class="btn btn-danger btn-sm icon-trash"></a>
+                      </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="7">Aucun article disponible</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+                <a href="{% url 'admin_blog' %}" class="btn btn-success">Voir plus ...</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="header">
+            <h2>Les projets<small> Un aperçu complet des projets dans JSD Grand Lac</small></h2>
+            <ul class="header-dropdown dropdown dropdown-animated scale-left">
+              <li>
+                <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+              </li>
+              <li>
+                <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+              </li>
+              <li class="dropdown">
+                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a href="javascript:void(0);">Télécharger la liste</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="body">
+            <div class="table-responsive">
+              <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="dt-buttons"></div>
+                <div id="DataTables_Table_1_filter" class="dataTables_filter">
+                </div>
+                <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                  <thead>
+                    <tr role="row">
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Nom: activate to sort column ascending" style="width: 246.031px">Nom</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Bailleurs: activate to sort column ascending" style="width: 70px">Bailleurs</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Rapports: activate to sort column ascending" style="width: 106.719px">Rapports</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Start date</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
+                    </tr>
+                  </thead>
+    
+                  <tbody>
+                    {% for article in projets %}
+                    <tr role="row" class="odd">
+                      <td class="sorting_1">{{ article.nom|truncatechars:40 }}</td>
+                      <td class="sorting_1">
+                        {% for bail in article.bailleurs.all %}
+                          {{ bail.nom }}
+                        {% empty %}
+                        Aucun
+                        {% endfor %}
+                      </td>
+                      <td class="sorting_1">
+                        {% if article.publication %}
+                        {{ article.publication }}
+                        {% else %}
+                        Aucun
+                        {% endif %}
+                      </td>
+                      <td class="sorting_1" >{{ article.created_at.date }}</td>
+                      <td>
+                        <a href="{% url 'admin_projet' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
+                        <a href="{% url 'edit_projet' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
+                        <a href="{% url 'delete_projet' article.id %}" class="btn btn-danger btn-sm icon-trash"></a>
+                      </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="7">Aucun projet disponible</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+                <a href="{% url 'admin_projets' %}" class="btn btn-success">Voir plus ...</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="header">
+            <h2>Les offres<small> Un aperçu complet des offres et appel d'offres dans JSD Grand Lac</small></h2>
+            <ul class="header-dropdown dropdown dropdown-animated scale-left">
+              <li>
+                <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+              </li>
+              <li>
+                <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+              </li>
+              <li class="dropdown">
+                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a href="javascript:void(0);">Télécharger la liste</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="body">
+            <div class="table-responsive">
+              <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="dt-buttons"></div>
+                <div id="DataTables_Table_1_filter" class="dataTables_filter">
+                </div>
+                <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                  <thead>
+                    <tr role="row">
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Nom: activate to sort column ascending" style="width: 246.031px">Poste</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Bailleurs: activate to sort column ascending" style="width: 70px">Code</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Rapports: activate to sort column ascending" style="width: 106.719px">Date d'emission</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Deadline</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Catégorie</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
+                    </tr>
+                  </thead>
+    
+                  <tbody>
+                    {% for article in offres %}
+                    <tr role="row" class="odd">
+                      <td class="sorting_1">{{ article.poste|truncatechars:40 }}</td>
+                      <td class="sorting_1">{{ article.code }}</td>
+                      <td class="">{{ article.dateEmission }}</td>
+                      <td class="sorting_1" >{{ article.deadline }}</td>
+                      <td class="sorting_1" >{{ article.categorie }}</td>
+                      <td>
+                        <a href="{% url 'admin_job_offer' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
+                        <a href="{% url 'job_offer_update' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
+                        <a href="{% url 'job_offer_delete' article.id %}" class="btn btn-danger btn-sm icon-trash"></a>
+                      </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="7">Aucune offre disponible</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="header">
+            <h2>Les donations<small> Un aperçu complet des donations dans JSD Grand Lac</small></h2>
+            <ul class="header-dropdown dropdown dropdown-animated scale-left">
+              <li>
+                <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+              </li>
+              <li>
+                <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+              </li>
+              <li class="dropdown">
+                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a href="javascript:void(0);">Télécharger la liste</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="body">
+            <div class="table-responsive">
+              <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="dt-buttons"></div>
+                <div id="DataTables_Table_1_filter" class="dataTables_filter">
+                </div>
+                <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                  <thead>
+                    <tr role="row">
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Nom: activate to sort column ascending" style="width: 246.031px">Nom</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Bailleurs: activate to sort column ascending" style="width: 150px">Email</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Rapports: activate to sort column ascending" style="width: 106.719px">Montant</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Etat</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
+                    </tr>
+                  </thead>
+    
+                  <tbody>
+                    {% for article in donations %}
+                    <tr role="row" class="odd">
+                      <td class="sorting_1">{{ article.nom|truncatechars:40 }}</td>
+                      <td class="sorting_1">{{ article.email }}</td>
+                      <td class="sorting_1">{{ article.montant }} $</td>
+                      <td class="sorting_1" >
+                        {% if article.valide %}
+                          Validée
+                        {% else %}
+                          Invalidée
+                        {% endif %}
+                      </td>
+                      <td>
+                        <a href="{% url 'donation' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
+                      </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="7">Aucune donation disponible</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+                <a href="{% url 'donations' %}" class="btn btn-success">Voir plus ...</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="header">
+            <h2>Les partenaires<small> Un aperçu complet des partenaires de JSD Grand Lac</small></h2>
+            <ul class="header-dropdown dropdown dropdown-animated scale-left">
+              <li>
+                <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+              </li>
+              <li>
+                <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+              </li>
+              <li class="dropdown">
+                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a href="javascript:void(0);">Télécharger la liste</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="body">
+            <div class="table-responsive">
+              <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                <div class="dt-buttons"></div>
+                <div id="DataTables_Table_1_filter" class="dataTables_filter">
+                </div>
+                <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                  <thead>
+                    <tr role="row">
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Nom: activate to sort column ascending" style="width: 246.031px">Nom</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Bailleurs: activate to sort column ascending" style="width: 70px">Logo</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Rapports: activate to sort column ascending" style="width: 300px">Projets</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
+                    </tr>
+                  </thead>
+    
+                  <tbody>
+                    {% for article in bailleurs %}
+                    <tr role="row" class="odd">
+                      <td class="sorting_1"><a href="{{ article.lien }}" style="text-decoration: none;" class="text-dark">{{ article.nom|truncatechars:40 }}</a></td>
+                      <td class="sorting_1"><img src="{{ article.logo.url }}" alt="{{ article.nom }}" style="height: 40px;"></td>
+                      <td class="sorting_1">
+                        {% for projet in article.projet.all %}
+                          {{ projet.nom }}
+                        {% empty %}
+                          Aucun
+                        {% endfor %}
+                      </td>
+                      <td>
+                        <a href="{% url 'edit_partenaire' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
+                        <a href="{% url 'delete_partenaire' article.id %}" class="btn btn-danger btn-sm icon-trash"></a>
+                      </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="7">Aucun bailleur disponible</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+                <a href="{% url 'admin_partenaires' %}" class="btn btn-success">Voir plus ...</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+{% endblock %}

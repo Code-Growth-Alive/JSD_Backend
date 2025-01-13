@@ -1,0 +1,223 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+    
+    {% block head %} {% endblock %}
+    <head>
+      <title>JSD Grand Lac | {% block title %}{% endblock %}</title>
+      <meta charset="utf-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+      <meta
+        name="description"
+        content="JSD Grand Lac" />
+      <meta name="author" content="Herton, www.herton.pro, www.codegrowthalive.com, CGA" />
+      <link rel="icon" type="image/png" href="{% static 'images/logo_m.png' %}">
+      <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" />
+      <link rel="stylesheet" href="{% static 'vendor/font-awesome/css/font-awesome.min.css' %}" />
+      <link rel="stylesheet" href="{% static 'vendor/toastr/toastr.min.css' %}" />
+      
+      <link rel="stylesheet" href="{% static 'vendor/jquery-steps/jquery.steps.css' %}" />
+      <link rel="stylesheet" href="{% static 'vendor/summernote/dist/summernote.css' %}" />
+      <link rel="stylesheet" href="{% static 'vendor/dropify/css/dropify.min.css' %}" />
+      <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+      <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+      <link rel="stylesheet" href="{% static 'css/color_skins.css' %}" />
+      <link rel="stylesheet" href="{% static 'vendor/sweetalert/sweetalert.css' %}"/>
+      
+    </head>
+
+    <body class="theme-blue">
+
+      <div class="page-loader-wrapper">
+        <div class="loader">
+          <div class="m-t-30">
+            <img src="{% static 'images/icon-light.svg' %}" width="48" height="48" alt="HCM" />
+          </div>
+          <p>Veuillez patientez...</p>
+        </div>
+      </div>
+
+      {% block content %} {% endblock %}
+      
+      
+      <script src="{% static 'bundles/libscripts.bundle.js' %}"></script>
+      <script src="{% static 'bundles/vendorscripts.bundle.js' %}"></script>
+      <script src="{% static 'bundles/c3.bundle.js' %}"></script>
+      <script src="{% static 'bundles/chartist.bundle.js' %}"></script>
+      <script src="{% static 'vendor/toastr/toastr.js' %}"></script>
+      <script src="{% static 'bundles/mainscripts.bundle.js' %}"></script>
+      <script src="{% static 'js/index.js' %}"></script>
+      <script src="{% static 'bundles/datatablescripts.bundle.js' %}"></script>
+      <script src="{% static 'vendor/jquery-datatable/buttons/dataTables.buttons.min.js' %}"></script>
+      <script src="{% static 'vendor/jquery-datatable/buttons/buttons.bootstrap4.min.js' %}"></script>
+      <script src="{% static 'vendor/jquery-datatable/buttons/buttons.colVis.min.js' %}"></script>
+      <script src="{% static 'vendor/jquery-datatable/buttons/buttons.html5.min.js' %}"></script>
+      <script src="{% static 'vendor/jquery-datatable/buttons/buttons.print.min.js' %}"></script>
+      <script src="{% static 'vendor/sweetalert/sweetalert.min.js' %}"></script>
+      <script src="{% static 'js/pages/tables/jquery-datatable.js' %}"></script>
+      <script src="{% static 'vendor/dropify/js/dropify.min.js' %}"></script>
+      <script src="{% static 'js/pages/forms/dropify.js' %}"></script>
+      <script src="{% static 'vendor/jquery-steps/jquery.steps.js' %}"></script>
+      <script src="{% static 'vendor/jquery-validation/jquery.validate.js' %}"></script>
+      <script src="{% static 'js/pages/forms/form-wizard.js' %}"></script>
+      <script src="{% static 'vendor/summernote/dist/summernote.js' %}"></script>
+      <script src="{% static 'js/pages/blog.js' %}"></script>  
+      <script src="{% static 'bundles/morrisscripts.bundle.js' %}"></script>
+      <script src="{% static 'bundles/jvectormap.bundle.js' %}"></script>
+      <script src="{% static 'js/widgets/infobox/infobox-1.js' %}"></script>
+      <script src="{% static 'js/pages/ui/dialogs.js' %}"></script>
+      
+      <script>
+          $(document).ready(function() {
+              $('#search').on('keyup', function() {
+                  var query = $(this).val();
+                  $.ajax({
+                      url: "{% url 'search_articles' %}",
+                      data: {
+                          'q': query
+                      },
+                      success: function(data) {
+                          $('#article-list').empty();
+                          if (data.articles.length > 0) {
+                              $.each(data.articles, function(index, article) {
+                                  var article_html = `
+                                      <div class="card single_post2">
+                                          <div class="body">
+                                            <h4 class="title">${article.title}</h4>
+                                            <p class="date">
+                                                <small>${new Date(article.created_at).toLocaleDateString()}</small>
+                                            </p>
+                                            <a href="">Voir l'article ...</a>
+                                          </div>
+                                      </div>
+                                  `;
+                                  $('#article-list').append(article_html);
+                              });
+                          } 
+                      }
+                  });
+              });
+          });
+      </script>
+
+      <script>
+        jQuery(document).ready(function () {
+            $(".summernote").summernote({
+                height: 350, // set editor height
+                minHeight: null, // set minimum height of editor
+                maxHeight: null, // set maximum height of editor
+                focus: true, // set focus to editable area after initializing summernote
+                popover: { image: [], link: [], air: [] },
+            });
+
+            $(".inline-editor").summernote({
+                airMode: true,
+            });
+
+            // Update the hidden input field with the content of the Summernote editor before form submission
+            $('form').on('submit', function() {
+                var content = $('.summernote').summernote('code');
+                $('#content').val(content);
+            });
+        });
+
+        window.edit = function () {
+            $(".click2edit").summernote();
+        };
+
+        window.save = function () {
+            $(".click2edit").summernote("destroy");
+        };
+      </script>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.js-sweetalert').forEach(function(element) {
+                element.addEventListener('click', function(event) {
+                    event.preventDefault();  // Prevent the default action
+        
+                    const projectId = this.getAttribute('data-id');
+                    const deleteUrl = `{% url 'delete_projet' 0 %}`.replace('0', projectId);
+        
+                    Swal.fire({
+                        title: 'Êtes-vous sûr?',
+                        text: "Vous ne pourrez pas revenir en arrière!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Oui, supprimez-le!',
+                        cancelButtonText: 'Annuler'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = deleteUrl;
+                        }
+                    });
+                });
+            });
+        });
+      </script>
+
+      <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const success = urlParams.get('success');
+        if (success === 'true') {
+            $('#successModal').modal('show');
+            setTimeout(function() {
+                $('#successModal').modal('hide');
+            }, 5000);
+        }});
+    </script>
+
+    <script>
+        document.getElementById('upload-form').addEventListener('submit', function (e) {
+            const fileInput = document.getElementById('image');
+            const errorMessage = document.getElementById('error-message');
+            const maxSizeInKB = 1024; // Taille maximale en KB (1 Mo)
+        
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+            
+                // Vérifie la taille du fichier
+                if (file.size > maxSizeInKB * 1024) {
+                    e.preventDefault(); // Empêche l'envoi du formulaire
+                    errorMessage.style.display = 'block';
+                    errorMessage.textContent = `Le fichier ne doit pas dépasser ${maxSizeInKB} Ko.`;
+                    return;
+                }
+            }
+        
+            errorMessage.style.display = 'none'; // Cache le message d'erreur
+        });
+    </script>
+
+    <script>
+        document.getElementById('upload-form').addEventListener('submit', function (e) {
+            const fileInput = document.getElementById('doc');
+            const errorMessage = document.getElementById('error-message');
+            const maxSizeInKB = 5120; // Taille maximale en KB (5 Mo)
+        
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+            
+                // Vérifie la taille du fichier
+                if (file.size > maxSizeInKB * 5120) {
+                    e.preventDefault(); // Empêche l'envoi du formulaire
+                    errorMessage.style.display = 'block';
+                    errorMessage.textContent = `Le fichier ne doit pas dépasser ${maxSizeInKB} Ko.`;
+                    return;
+                }
+            }
+        
+            errorMessage.style.display = 'none'; // Cache le message d'erreur
+        });
+    </script>
+
+      
+    </body>
+</html>
