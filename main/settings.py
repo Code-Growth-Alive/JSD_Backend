@@ -178,3 +178,7 @@ EMAIL_USE_TLS = False
 EMAIL_USE_SSL = True  
 EMAIL_HOST_USER = 'newsletter@jsdgrandslacs.org' 
 EMAIL_HOST_PASSWORD = 'newsletter2024'
+
+AUTH_USER_MODEL = "user.User"
+#LOGIN_URL = "login"
+#LOGOUT_URL = "logout"
