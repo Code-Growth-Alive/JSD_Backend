@@ -181,5 +181,5 @@ EMAIL_HOST_USER = 'newsletter@jsdgrandslacs.org'
 EMAIL_HOST_PASSWORD = 'newsletter2024'
 
 AUTH_USER_MODEL = "user.User"
-#LOGIN_URL = "login"
-#LOGOUT_URL = "logout"
+LOGIN_URL = "login"
+LOGOUT_URL = "logout"
