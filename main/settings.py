@@ -36,7 +36,8 @@ INSTALLED_APPS = [
     'donation.apps.DonationConfig',
     'newsletter.apps.NewsletterConfig',
     'project.apps.ProjectConfig',
-    'recruitment.apps.RecruitmentConfig'
+    'recruitment.apps.RecruitmentConfig',
+    'user.apps.UserConfig'
 ]
 
 MIDDLEWARE = [
