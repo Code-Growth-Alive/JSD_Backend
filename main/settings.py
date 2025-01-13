@@ -26,6 +26,17 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # modules suplémentaire
+    'django_summernote',
+    'django_countries',
+    # apps internes
+    'blog.apps.BlogConfig',
+    'client.apps.ClientConfig',
+    'dashboard.apps.DashboardConfig',
+    'donation.apps.DonationConfig',
+    'newsletter.apps.NewsletterConfig',
+    'project.apps.ProjectConfig',
+    'recruitment.apps.RecruitmentConfig'
 ]
 
 MIDDLEWARE = [
