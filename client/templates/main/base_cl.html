@@ -1,0 +1,239 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html class="no-js" lang="fr">
+    
+    {% block head %} {% endblock %}
+    <head>
+      <title>JSD Grand Lac | {% block title %}{% endblock %}</title>
+      <meta charset="utf-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+      <meta name="description" content="JSD Grand Lac, ONG" />
+      <meta name="author" content="Herton, www.herton.pro, www.codegrowthalive.com, CGA" />
+      <link rel="icon" type="image/png" href="{% static 'images/logo_m.png' %}">
+      <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+      <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}" />
+      <link rel="stylesheet" href="{% static 'css/lightcase.css' %}" />
+      <link rel="stylesheet" href="{% static 'css/swiper.min.css' %}" />
+      <link rel="stylesheet" href="{% static 'css/jquery.nstSlider.css' %}" />
+      <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+      <link rel="stylesheet" href="{% static 'css/responsive.css' %}" />
+      <link rel="stylesheet" href="{% static 'css/normalize.css' %}" />
+      <link rel="stylesheet" href="{% static 'css/flexslider.css' %}" />
+      <link rel="stylesheet" href="{% static 'font/flaticon.css' %}">
+      <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+      <script src="{% static 'vendor/modernizr-2.8.3.min.js' %}"></script>
+
+      <!-- Other meta tags -->
+      <link rel="manifest" href="{% static 'manifest.json' %}">
+      <meta name="theme-color" content="#007bff">
+
+      <!-- Add this to enable iOS support -->
+      <meta name="mobile-web-app-capable" content="yes">
+      <meta name="apple-mobile-web-app-status-bar-style" content="blue">
+      <meta name="apple-mobile-web-app-title" content="JSD">
+      <link rel="apple-touch-icon" href="{% static 'images/logo_m.png' %}">
+    </head>
+
+    <body>
+        <header class="header">
+			      <div class="mainmenu-area" id="menu-fixed">
+				      <div class="container">
+				      	<div class="row">
+				      		<a href="{% url 'home' %}" class="logo-menu"></a>
+				      		<div class="nav-menu">
+                    <nav class="navbar navbar-default">
+                        <!-- Brand and toggle get grouped for better mobile display -->
+                        <div class="navbar-header">
+                          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar-one bar-stick"></span>
+                            <span class="icon-bar-two bar-stick"></span>
+                            <span class="icon-bar-three bar-stick"></span>
+                          </button>
+                        
+                        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                            <ul class="nav navbar-nav">
+                              <li class="">
+                                <a href="{% url 'home' %}"  role="button" aria-haspopup="true" aria-expanded="false"><span>Accueil</span></a>
+                              </li>				
+                              <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>À propos</span></a>
+                                <ul class="dropdown-menu">
+                                  <li><a href="{% url 'concerne' %}">Conserne</a></li>
+                                  <li><a href="{% url 'team' %}">Equipe</a></li>
+                                </ul>
+                              </li>
+                              <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Actions</span></a>
+                                <ul class="dropdown-menu">
+                                  <li><a href="{% url 'projets' %}">Projets</a></li>
+                                  {% with 'Rapport' as cat %}
+                                  <li><a href="{% url 'articles_categories' cat %}">Rapports</a></li>
+                                  {% endwith %}
+                                  <li><a href="{% url 'testimonies' %}">Témoignages</a></li>
+                                </ul>
+                              </li>								
+                              <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Publications</span></a>
+                                <ul class="dropdown-menu">
+                                    {% for cat in categories %}
+                                    <li><a href="{% url 'articles_categories' cat %}">{{cat}}</a></li>
+                                    {% endfor %}
+                                </ul>
+                              </li>				
+                              <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Rejoindre</span></a>
+                                <ul class="dropdown-menu">
+                                  <li><a href="{% url 'volontaires' %}">Bénévolat</a></li>
+                                  <li><a href="{% url 'appel_offres' %}">Appel d'offres</a></li>
+                                  <li><a href="{% url 'offres' %}">Offres</a></li>
+                                </ul>
+                              </li>
+                            </ul>
+                        </div>
+                    </nav>
+				      		</div>
+				      		<div class="mainmenu-right">
+				      		    <div class="mainmenu-icon">
+                          <div class="search-box">
+                              <i class="fa fa-search first_click" aria-hidden="true"></i>
+                              <i class="fa fa-times second_click" aria-hidden="true"></i>
+                          </div> 
+				      		    </div>
+                      <div class="donation">
+                        <a data-toggle="modal" data-target="#donationModal">
+                          Faire un don <i class="fa fa-heart" aria-hidden="true"></i>
+                        </a>
+                        <!-- <div id="donate-button"></div> -->
+                           <!-- <a href="#">Faire un don <i class="fa fa-heart" aria-hidden="true"></i></a> -->
+                      </div>
+				      		</div>
+				      		
+				      	</div>
+				      </div>
+			      </div>
+        </header>
+
+        {% block content %} {% endblock %}
+
+        <footer class="footer-section">
+            <div class="footer-top">
+                    <div class="container">
+                        <div class="row">
+                            <div class="row">
+                                <div class="col-lg-5 col-mt-6 col-sm-6">
+                                    <div class="f-widget">
+                                        <div class="footer-logo">
+                                            <a href="{% url 'home' %}"><img src="{% static 'images/footer-logo.png' %}" alt="Image Name"></a>
+                                        </div>
+                                        <div class="footer-content">
+                                            <p>Favoriser l’émergence communautaire socialement viable et stable à travers un appui intellectuel et technique de nature à favoriser l’éclosion du génie local. </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                    <div class="f-widget">
+                                        <h2>Contacts</h2>
+                                        <div class="contact-info">
+                                            <ul>
+                                                <li><i class="fa fa-home" aria-hidden="true"></i><span> Sud-kivu, RDC.</span></li>
+                                                <li><i class="fa fa-phone" aria-hidden="true"></i><span> +243 812263542</span></li>
+                                                <li><i class="fa fa-phone" aria-hidden="true"></i><span> +243 991539692</span></li>
+                                                <li><i class="fa fa-envelope-o" aria-hidden="true"></i><span> contact@jsdgrandslacs.org</span></li>
+                                                <li><i class="fa fa-globe" aria-hidden="true"></i><span> www.jsdgrandslacs.org</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                    <div class="f-widget">
+                                      <h2>NEWSLETTER</h2>
+                                      <div class="contact-info">
+                                        <ul>
+                                              <form id="subscribe-form" style="display: flex; flex-direction: column; gap: 2rem; margin-bottom: 1rem;">
+                                                <label for="email" style="font-weight:400;">Vous souhaitez être informer de nouvelles avancées. Abonnez-vous à notre newsletter pour ne rien rater</label>
+                                                <div class="cont" style="display: flex; gap: 2rem; color: #000;">
+                                                  <input type="email" name="email" id="email" placeholder="Entrez votre email" style="padding: 0.8rem 1rem; width: auto; outline: none; border-radius: 5px;">
+                                                  <button type="submit" style="background-color: #3eb6ff; color: #fff; border: none; padding: 0 1rem; border-radius: 5px;">S'abonner</button>
+                                                </div>
+                                              </form>
+                                              <p id="message"></p>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>						
+                            </div>
+                        </div>
+                    </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="copyright-text">
+                            <p>&copy; 2024. Designer By <a href="http://www.herton.pro">Herton.pro</a></p>
+                        </div>
+                        <div class="social-icon">
+                            <ul>
+                                <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                                <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                                <li><a href="#"><i class="fa fa-google-plus" aria-hidden="true"></i></a></li>
+                                <li><a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+                                <li><a href="#"><i class="fa fa-pinterest-p" aria-hidden="true"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="{% static 'vendor/jquery/jquery.js' %}"></script>
+        <script src="{% static 'js/bootstrap.min.js' %}"></script>
+        <script src="{% static 'js/circle.progress.js' %}"></script>
+        <script src="{% static 'js/TimeCircles.js' %}"></script>
+        <script src="{% static 'js/enscroll-0.6.2.min.js' %}"></script>
+        <script src="{% static 'js/lightcase.js' %}"></script>
+        <script src="{% static 'js/isotope.pkgd.min.js' %}"></script>
+        <script src="{% static 'js/masonry.js' %}"></script>
+        <script src="{% static 'js/swiper.min.js' %}"></script>
+        <script src="{% static 'js/jquery.flexslider.js' %}"></script>
+        <script src="{% static 'js/jquery.nstSlider.min.js' %}"></script>
+        <script src="{% static 'js/functions.js' %}"></script>
+        <script src="{% static 'js/newsletter.js' %}"></script>
+        <script src="{% static 'js/donate.js' %}"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Find the share button
+                var shareButton = document.getElementById('shareButton');
+        
+                // Check if the share button exists
+                if (shareButton) {
+                    // Add click event listener to the share button
+                    shareButton.addEventListener('click', function(event) {
+                        // Prevent the default behavior of the link
+                        event.preventDefault();
+        
+                        // Get the URL and title of the current page
+                        var url = window.location.href;
+                        var title = document.title;
+        
+                        // Construct the Facebook share URL with URL and title parameters
+                        var facebookShareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '&t=' + encodeURIComponent(title);
+        
+                        // Open the Facebook share dialog in a new window
+                        window.open(facebookShareUrl, '_blank', 'width=600,height=400');
+                    });
+                }
+            });
+        </script>
+        <script>
+            const image = document.querySelector(".picImg");
+      
+            image.addEventListener("click", () => {
+              image.classList.toggle("active");
+            });
+        </script>
+        
+    </body>
+</html>

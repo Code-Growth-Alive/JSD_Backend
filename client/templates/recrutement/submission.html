@@ -1,0 +1,270 @@
+{% load static %}
+{% load countries %}
+{% get_countries as countries %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>{{ title }} - JSD Grand Lac</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <meta name="description" content="JSD Grand Lac" />
+    <meta name="author" content="Herton, www.herton.pro, www.codegrowthalive.com" />
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/font-awesome/css/font-awesome.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/jquery-steps/jquery.steps.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/dropify/css/dropify.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/color_skins.css' %}" />
+    
+    <style>
+        .wizard > .content { 
+            overflow: scroll;
+        }
+        .wizard > .steps { position: relative; }
+        .wizard > .steps .row { margin: 0; }
+        .wizard > .steps .col-lg-4, .wizard > .steps .col-md-12 { padding: 0 15px; }
+        .form-group { margin-bottom: 1rem; }
+        .header h2 { margin: 0; padding: 1rem 0; font-size: 1.5rem; }
+        .dropify-wrapper { margin-top: 1rem; }
+        .fancy-checkbox label { font-size: 0.875rem; }
+        .btn-primary { margin-top: 1rem; }
+
+        /* Media query pour améliorer l'affichage sur mobile */
+        @media (max-width: 767px) {
+            .wizard > .steps li {
+                display: block !important;
+                min-width: 100%;
+            }
+            .wizard > .steps li.disabled {
+                display: none !important;
+                background-color: red;
+            }
+            .wizard > .steps .row {
+                flex-direction: column;
+            }
+            .wizard > .steps .col-lg-4,
+            .wizard > .steps .col-lg-6,
+            .wizard > .steps .col-md-12 {
+                padding: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="theme-white">
+        <div id="wrapper">
+            <div id="main-content">
+                <div class="container-fluid">
+                    <div class="row clearfix">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="">
+                                <div class="header">
+                                    <h2 class="text-center">Soumettre une Candidature</h2>
+                                    <div class="text-left mb-3">
+                                        <button type="button" class="btn btn-primary" onclick="goBack()">← Retour</button>
+                                    </div>
+                                </div>
+                                <div class="steps wizard_validation">
+                                    <form id="wizard_with_validation" method="POST" enctype="multipart/form-data" id="upload-form">
+                                        {% csrf_token %}
+                                        <h3>Informations sur l'offre</h3>
+                                        <fieldset>
+                                            <div class="container">
+                                                <div class="row clearfix">
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="code" class="font-weight-bold text-primary">Numero de l'Offre :</label>
+                                                            <p id="code" class="text-dark">{{ offre.code }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="poste" class="font-weight-bold text-success">Poste :</label>
+                                                            <p id="poste" class="text-dark">{{ offre.poste }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="dateEmission" class="font-weight-bold text-info">Date d'émission :</label>
+                                                            <p id="dateEmission" class="text-dark">{{ offre.dateEmission }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="description" class="font-weight-bold text-warning">Description :</label>
+                                                            <p id="description" class="text-dark">{{ offre.description }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="criteres" class="font-weight-bold text-danger">Critères :</label>
+                                                            <p id="criteres" class="text-dark">{{ offre.criteres }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="deadline" class="font-weight-bold text-secondary">Date limite :</label>
+                                                            <p id="deadline" class="text-dark">{{ offre.deadline }}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <h3>Identité du candidat</h3>
+                                        <fieldset>
+                                            <div class="row clearfix">
+                                                <div class="col-lg-4 col-md-12">
+                                                    <div class="form-group">
+                                                        <input type="text" name="prenom" placeholder="Prénom" class="form-control">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-12">
+                                                    <div class="form-group">
+                                                        <input type="text" name="nom" placeholder="Nom" class="form-control">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-12">
+                                                    <div class="form-group">
+                                                        <input type="text" name="postnom" placeholder="Postnom" class="form-control">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-md-12">
+                                                    <div class="form-group">
+                                                        <label for="dateNaissance">Date de Naissance</label>
+                                                        <input type="date" name="dateNaissance" placeholder="Date de Naissance" class="form-control">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-md-12">
+                                                    <div class="form-group">
+                                                        <label for="pays">Pays de résidence</label>
+                                                        <select name="pays" class="form-control">
+                                                            {% for country in countries %}
+                                                                <option value="{{ country.code }}">
+                                                                    {{ country.name }} 
+                                                                </option>
+                                                            {% endfor %}
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-md-12">
+                                                    <div class="form-group">
+                                                        <input type="tel" name="phone_number" placeholder="Numéro de téléphone" class="form-control">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-md-12">
+                                                    <div class="form-group">
+                                                        <input type="email" name="email" placeholder="Email" class="form-control">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-12 col-md-12">
+                                                    <div class="form-group">
+                                                        <textarea name="address" cols="30" rows="3" placeholder="Adresse" class="form-control no-resize"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <h3>Questions</h3>
+                                        <fieldset>
+                                            <div id="questions-container">
+                                                {% for question in questions %}
+                                                    <div class="form-group question-template">
+                                                        <label>{{ question.question }}</label>
+                                                        {% if question.type == "text" %}
+                                                            <input type="text" name="answer[{{ forloop.counter0 }}]" class="form-control" placeholder="Votre réponse">
+                                                        {% elif question.type == "text-area" %}
+                                                            <textarea name="answer[{{ forloop.counter0 }}]" class="form-control" rows="4" placeholder="Votre réponse"></textarea>
+                                                        {% elif question.type == "choix_unique" %}
+                                                            <select name="answer[{{ forloop.counter0 }}]" class="form-control">
+                                                                {% for option in question.choices %}
+                                                                    <option value="{{ option }}">{{ option }}</option>
+                                                                {% endfor %}
+                                                            </select>
+                                                        {% elif question.type == "choix_multiple" %}
+                                                            <select name="answer[{{ forloop.counter0 }}][]" class="form-control" multiple>
+                                                                {% for option in question.choices %}
+                                                                    <option value="{{ option }}">{{ option }}</option>
+                                                                {% endfor %}
+                                                            </select>
+                                                        {% endif %}
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="document">Votre dossier sous format PDF</label>
+                                                <input type="file" class="dropify" data-allowed-file-extensions="pdf" name="document" id="doc"/>
+                                            </div>
+                                            <p id="error-message" style="color: red; display: none;"></p>
+                                            <div class="form-group">
+                                                <div class="fancy-checkbox">
+                                                    <label><input type="checkbox" name="acceptTerms" required><span>J'accepte que les informations renseignées sont vraies et sincères.</span></label>
+                                                </div>
+                                            </div>
+                                            <input type="hidden" id="questions" name="questions">
+                                            <div class="text-center">
+                                                <button type="submit" class="btn btn-primary">Soumettre</button>
+                                            </div>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'bundles/libscripts.bundle.js' %}"></script>
+    <script src="{% static 'bundles/vendorscripts.bundle.js' %}"></script>
+    <script src="{% static 'vendor/jquery-steps/jquery.steps.js' %}"></script>
+    <script src="{% static 'vendor/jquery-validation/jquery.validate.js' %}"></script>
+    <script src="{% static 'vendor/dropify/js/dropify.min.js' %}"></script>
+    <script src="{% static 'js/pages/forms/dropify.js' %}"></script>
+    <script src="{% static 'js/pages/forms/form-wizard.js' %}"></script>
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+
+        document.getElementById('wizard_with_validation').addEventListener('submit', function(event) {
+            var questionsContainer = document.getElementById('questions-container');
+            var questions = [];
+
+            var questionTemplates = questionsContainer.getElementsByClassName('question-template');
+            for (var i = 0; i < questionTemplates.length; i++) {
+                var question = {
+                    question: questionTemplates[i].querySelector('label').innerText,
+                    answer: questionTemplates[i].querySelector('input, textarea, select').value,
+                };
+                questions.push(question);
+            }
+
+            document.getElementById('questions').value = JSON.stringify(questions);
+        });
+    </script>
+
+    <script>
+        document.getElementById('upload-form').addEventListener('submit', function (e) {
+            const fileInput = document.getElementById('doc');
+            const errorMessage = document.getElementById('error-message');
+            const maxSizeInKB = 10240; // Taille maximale en KB (10 Mo)
+        
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+            
+                // Vérifie la taille du fichier
+                if (file.size > maxSizeInKB * 10240) {
+                    e.preventDefault(); // Empêche l'envoi du formulaire
+                    errorMessage.style.display = 'block';
+                    errorMessage.textContent = `Le fichier ne doit pas dépasser ${maxSizeInKB} Ko.`;
+                    return;
+                }
+            }
+        
+            errorMessage.style.display = 'none'; // Cache le message d'erreur
+        });
+    </script>
+</body>
+</html>

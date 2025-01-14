@@ -1,0 +1,103 @@
+{% extends "main/base_cl.html" %}
+
+{% load static %}
+
+{% block title %}
+{% if title == 'Equipe' %}
+    Équipe
+{% else %}
+    Témoignage
+{% endif %}
+{% endblock %}
+
+
+{% block content %}
+
+{% if title == 'Equipe' %}
+<!-- Breadcrumb Section -->
+<section class="breadcrumb-section">
+    <div class="section-overlay">
+        <div class="container">
+            <div class="breadcrumb-area">
+                <h2 class="breadcrumb-title">{{ title }}</h2>
+                <ul class="breadcrumb-ul">
+                  <li><a href="{% url 'home' %}">Accueil</a></li>
+                  <li class="active-breadcrumb">{{ title }}</li>
+                </ul>
+            </div>
+        </div>		        
+    </div>
+</section>
+
+<!-- Team List Section -->
+<section class="section py-5 team-list">
+    <div class="container">
+        <div class="row justify-content-center">
+            {% for test in users %}
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+                <div class="card text-center border-primary h-100">
+                    <div class="card-body mb-3">
+                        <img src="{{ test.thumbnail.url }}" class="card-img-top rounded-circle mx-auto mb-3" alt="Photo de {{ test.first_name }}" style="height: 150px; width: 150px; object-fit: cover;">
+                        <h4 class="card-title">{{ test.first_name }} {{ test.last_name }}</h4>
+                        <p class="card-text">{{ test.titre }}</p>
+                        <p class="card-text">Téléphone: {{ test.phone }}</p>
+                        <hr>
+                        <p class="card-text">{{ test.description|truncatechars:100 }}</p> <!-- Truncate long text -->
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center">Aucun utilisateur disponible...</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% else %}
+<section class="breadcrumb-section">
+    <div class="section-overlay">
+        <div class="container">
+            <div class="breadcrumb-area">
+                <h2 class="breadcrumb-title">{{ title }}</h2>
+                <ul class="breadcrumb-ul">
+                  <li><a href="{% url 'home' %}">Accueil</a></li>
+                  <li class="active-breadcrumb">{{ title }}</li>
+                </ul>
+            </div>
+        </div>		        
+    </div>
+</section>
+
+<section class="section p-90">
+    <div class="container">
+        <div class="row">
+            <div class="">
+                <div class="inner">
+                    <ul class="comment-list">
+                        {% for test in testimonies %}
+                        <li class="comment">
+                            <article class="comment-item">
+                                <div class="comment-content">
+                                    <div class="comment-meta">
+                                        <div class="user-name">
+                                            <h5><a href="#">{% if test.user %}{{ test.user.username }}{% else %}{{ test.anonymous }}{% endif %}</a></h5>
+                                            <span>{{ test.created_at }}</span>
+                                        </div>
+                                    </div>
+                                    <p>{{ test.content }}</p>
+                                </div>
+                            </article>
+                        </li>
+                        {% empty %}
+                        <li>Pas des témoignages !</l>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

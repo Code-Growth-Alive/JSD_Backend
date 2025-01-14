@@ -6,10 +6,11 @@ from django.core.mail import EmailMessage
 from .forms import UserForm, TestimonyForm
 from .models import User, Testimony
 
+User = get_user_model()
+
+
 import random
 import string
-
-User = get_user_model()
 
 def generate_password_code():
     numeric_part = ''.join(random.choices(string.digits, k=4))
