@@ -8,7 +8,14 @@ from django.conf.urls import handler404, handler500, handler403, handler400
 from django.shortcuts import render
 
 
+def custom_404_view(request, exception):
+    return render(request, 'main/404.html', status=404)
 
+def custom_500_view(request):
+    return render(request, 'main/500.html', status=500)
+
+handler404 = custom_404_view
+handler500 = custom_500_view
 
 
 urlpatterns = [
