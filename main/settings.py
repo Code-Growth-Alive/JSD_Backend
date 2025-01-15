@@ -147,9 +147,6 @@ SUMMERNOTE_CONFIG = {
         'width': '100%',
         'height': '480',
 
-        # Use proper language setting automatically (default)
-        'lang': None,
-
         # Toolbar customization
         # https://summernote.org/deep-dive/#custom-toolbar-popover
         'toolbar': [
