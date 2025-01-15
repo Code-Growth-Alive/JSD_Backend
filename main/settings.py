@@ -183,8 +183,8 @@ EMAIL_HOST_PASSWORD = 'newsletter2024'
 AUTH_USER_MODEL = "user.User"
 LOGIN_URL = "login"
 LOGOUT_URL = "logout"
-
-"""LOGGING = {
+""""
+LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
     'handlers': {
