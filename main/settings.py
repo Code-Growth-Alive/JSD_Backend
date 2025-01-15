@@ -9,14 +9,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-#SECRET_KEY = 'R-YefRuTG7foasBQOPrC93WAdFXTk5ZayrD5U2_-seo64NgxJIbvY2QKh-C4EJr3uzfla_9bs0FEByz259Dp9ME1xbzfhQ'
+
 with open("./secret_key.txt") as f:
     SECRET_KEY = f.read().strip()
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '10.0.0.48']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '10.0.0.48', 'jsdgrandslacs.org', 'www.jsdgrandslacs.org']
 
 
 # Application definition
@@ -140,8 +140,6 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-COUNTRIES_FLAG_URL = 'flags/{code}.gif'
 
 SUMMERNOTE_CONFIG = {
     # Using SummernoteWidget - iframe mode, default
