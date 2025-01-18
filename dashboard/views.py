@@ -159,7 +159,7 @@ def activer_comment(request, id):
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect('admin_article', id=id)
+        return redirect('admin_article', id=comment.post.id)
     
 def desactiver_comment(request, id):
     comment = get_object_or_404(Comment, id=id)
@@ -170,7 +170,7 @@ def desactiver_comment(request, id):
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect('admin_article', id=id)
+        return redirect('admin_article', id=comment.post.id)
 
 @login_required
 def create_article(request):
