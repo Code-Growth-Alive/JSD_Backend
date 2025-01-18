@@ -28,6 +28,16 @@
       <!-- Other meta tags -->
       <link rel="manifest" href="{% static 'manifest.json' %}">
       <meta name="theme-color" content="#007bff">
+      <meta property="og:title" content="{{ article.title }}">
+      <meta property="og:description" content="{{ article.short }}">
+      <meta property="og:url" content="{{ request.build_absolute_uri }}">
+      <meta property="og:image" content="{{ article.images.first.image.url }}">
+
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="{{ article.title }}">
+      <meta name="twitter:description" content="{{ article.short }}">
+      <meta name="twitter:image" content="{{ article.images.first.image.url }}">
+
 
       <!-- Add this to enable iOS support -->
       <meta name="mobile-web-app-capable" content="yes">
