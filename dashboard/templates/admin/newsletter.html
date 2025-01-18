@@ -6,89 +6,390 @@
 
 {% block main %}
 
-
 <div id="main-content">
-  <div class="block-header">
-    <div class="row clearfix">
-      <div class="col-md-6 col-sm-12">
-        <h2>Newsletter</h2>
-      </div>
-      <div class="col-md-6 col-sm-12 text-right">
-        <ul class="breadcrumb">
-          <li class="breadcrumb-item">
-            <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
-          </li>
-          <li class="breadcrumb-item">
-            <a href="{% url 'newsletters' %}">Newsletter</a>
-          </li>
-        </ul>
-        <a href="{% url 'newsletters' %}" class="btn btn-sm btn-primary">Nouveau Newsletter</a>
-      </div>
-    </div>
-  </div>
-  <div class="container-fluid">
-    <div class="row clearfix">
-      <div class="col-md-12">
-        <div class="card">
-          <div class="header">
-            <h2>Envoyer une newsletter</h2>
+    <div class="block-header">
+        <div class="row clearfix">
+          <div class="col-md-6 col-sm-12">
+            <h2>Newsletter | Home</h2>
           </div>
-          <div class="body">
-            <form action="http://jsd.codegrowthalive.com/api/submit-newsletter" id="basic-form" class="newsletter-form" method="post" novalidate>
-              {% csrf_token %}
-              <div class="form-group">
-                <label for="titre">Quel sera le titre de votre newsletter</label>
-                <input type="text" name="titre" class="form-control" required />
-              </div>
-              <div class="form-group">
-                <label for="document">Uploader les documents à télécharger par les utilisateurs (Si applicable)<br /><small>Seuls les documents au format PDF et CSV sont autorisés</small></label>
-                <input type="file" class="dropify" data-allowed-file-extensions="pdf csv" name="document" multiple/>
-              </div>
-              <div class="form-group">
-                <label for="contents">Entrez le contenu de la newsletter</label><br />
-                <textarea class="form-control summernote" name="contents"></textarea>
-              </div>
-              <button type="submit" class="btn btn-block btn-primary m-t-20">Envoyer</button>
-            </form>
+          <div class="col-md-6 col-sm-12 text-right">
+            <ul class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+              </li>
+              <li class="breadcrumb-item active">Newsletter</li>
+            </ul>
+            <a href="{% url 'create_newsletters' %}" class="btn btn-sm btn-primary">Nouvelle Newsletter</a>
+          </div>
+        </div>
+    </div>
 
-            <!-- Modal de succès -->
-            <div id="successModal" class="modal" tabindex="-1" role="dialog">
-              <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <h5 class="modal-title">Succès</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                      <span aria-hidden="true">&times;</span>
-                    </button>
-                  </div>
-                  <div class="modal-body">
-                    <p id="modalMessage">Newsletter envoyée avec succès!</p>
+    <div class="container-fluid">
+        <div class="row clearfix">
+            <div class="col-lg-12">
+              <div class="card text-center">
+                <div class="body">
+                  <div class="row clearfix">
+                    <div class="col-lg-3 col-md-3 col-6">
+                      <div class="body">
+                        <i class="fa fa-archive fa-2x"></i>
+                        <h4 id="archiNumb">0</h4>
+                        <span>Archives</span>
+                      </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-6">
+                      <div class="body">
+                        <i class="fa fa-book fa-2x"></i>
+                        <h4 id="newsNumb">0</h4>
+                        <span>Newsletters</span>
+                      </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-6">
+                      <div class="body">
+                        <i class="fa fa-list fa-2x"></i>
+                        <h4 id="envoiNumb">0</h4>
+                        <span>Envois</span>
+                      </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-6">
+                      <div class="body">
+                        <i class="fa fa-user fa-2x"></i>
+                        <h4 id="aboNumb">0</h4>
+                        <span>Abonnés</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
+        
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="header">
+                  <h2>Liste des abonnés<small> Un aperçu complet des abonnées à la JSD Grands Lacs Newsletter</small></h2>
+                  <ul class="header-dropdown dropdown dropdown-animated scale-left">
+                    <li>
+                      <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+                    </li>
+                    <li class="dropdown">
+                      <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a href="javascript:void(0);">Télécharger la liste</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+                <div class="body">
+                    <div class="m-1 row justify-content-between align-items-center">
+                      <button type="button" id="addUserBtn" class="btn btn-sm btn-primary col-md-2 col-sm-6">Ajouter un abonné</button>
+                      <input type="text" id="searchInput" class="form-control col-md-6 col-sm-12" placeholder="Recherchez un abonné par son email">
+                    </div>
+                  <div class="table-responsive">
+                    <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                      <div class="dt-buttons"></div>
+                      <div id="DataTables_Table_1_filter" class="dataTables_filter">
+                      </div>
+                      
+                      
+                      <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                        <thead>
+                          <tr role="row">
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Titre: activate to sort column ascending" style="width: 150.344px">Date de l'abonnement</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Catégories: activate to sort column ascending" style="width: 246.031px">Email de l'abonné</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
+                          </tr>
+                        </thead>
+                        
+                        <tbody>
+                          <tr role="row" class="odd">
+                            <td class="sorting_1" id="dateAbonnement"></td>
+                            <td class="sorting_1" id="emailAbonne"></td>
+                            
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div class="dataTables_info" id="DataTables_Table_1_info" role="status" aria-live="polite"></div>
+                      <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_1_paginate">
+                        <ul class="pagination"></ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="header">
+                  <h2>Les Newsletters<small> Un aperçu complet des newsletters envoyés dans JSD Grand Lac</small></h2>
+                  <ul class="header-dropdown dropdown dropdown-animated scale-left">
+                    <li>
+                      <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+                    </li>
+                    <li class="dropdown">
+                      <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a href="javascript:void(0);">Télécharger la liste</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+                <div class="body">
+                  <div class="table-responsive">
+                    <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                      <div class="dt-buttons"></div>
+                      <div id="DataTables_Table_1_filter" class="dataTables_filter">
+                      </div>
+                      <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                        <thead>
+                          <tr role="row">
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Nom: activate to sort column ascending" style="width: 150.344px">Date et heure</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Bailleurs: activate to sort column ascending" style="width: 246.031px">Titrer</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Rapports: activate to sort column ascending" style="width: 106.719px">Contenue</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Statut</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
+                          </tr>
+                        </thead>
+          
+                        <tbody>
+                          <tr role="row" class="odd">
+                            <td class="sorting_1">One way</td>
+                            <td class="sorting_1">Okay okay</td>
+                            <td class="">Pretty much</td>
+                            <td class="sorting_1">Very tired</td>
+                            <td>
+                              <a href="#" class="btn btn-success btn-sm icon-eye"></a>
+                              <a href="#" class="btn btn-primary btn-sm icon-note"></a>
+                              <a href="#" class="btn btn-danger btn-sm icon-trash"></a>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td colspan="7">Aucun projet disponible</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div class="dataTables_info" id="DataTables_Table_1_info" role="status" aria-live="polite"></div>
+                      <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_1_paginate">
+                        <ul class="pagination"></ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
         </div>
-      </div>
-  </div>
-</div>
+    </div>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const success = urlParams.get('success');
+  document.addEventListener("DOMContentLoaded", function () {
+    const addUserBtn = document.getElementById("addUserBtn");
+    const searchInput = document.getElementById("searchInput");
 
-  if (success === 'true') {
-    $('#successModal').modal('show');
-    setTimeout(function() {
-      $('#successModal').modal('hide');
-    }, 5000);
-  }
+    fetch("http://localhost:3000/api/user")
+        .then(response => response.json())
+        .then(data => {
+            const abonnes = data.abonnes;
+            const tbody = document.querySelector("#DataTables_Table_1 tbody");
+            const aboNumb = document.getElementById("aboNumb");
+            aboNumb.textContent = data.nombre;
+
+            abonnes.forEach(abonne => {
+                const formattedDate = formatDate(abonne.date_abonnement);
+                const tr = document.createElement("tr");
+
+                tr.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td>${abonne.email}</td>
+                    <td>
+                        <button class="btn btn-success btn-sm icon-eye" data-id="${abonne.id}" data-action="view"></button>
+                        <button class="btn btn-primary btn-sm icon-note" data-id="${abonne.id}" data-action="edit"></button>
+                        <button class="btn btn-danger btn-sm icon-trash" data-id="${abonne.id}" data-email="${abonne.email}" data-action="delete"></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            searchInput.addEventListener("input", function () {
+              const query = this.value.toLowerCase();
+              const rows = tbody.querySelectorAll("tr");
+
+              rows.forEach(row => {
+                const dateCell = row.children[0].textContent.toLowerCase();
+                const emailCell = row.children[1].textContent.toLowerCase();
+
+                if (dateCell.includes(query) || emailCell.includes(query)) {
+                  row.style.display = "";
+                } else {
+                  row.style.display = "none";
+                }
+              });
+            });
+
+            tbody.addEventListener("click", function (e) {
+                const target = e.target;
+                const id = target.dataset.id;
+                const action = target.dataset.action;
+                const email = target.dataset.email;
+
+                if (action === "view") {
+                    handleViewAction(id);
+                } else if (action === "edit") {
+                    handleEditAction(id);
+                } else if (action === "delete") {
+                    handleDeleteAction(id, email);
+                }
+            });
+        })
+        .catch(error => {
+            console.error("Erreur:", error);
+            showModal("modalError", "Erreur", "<p>Erreur de récupération des données.</p>");
+        });
+
+    addUserBtn.addEventListener("click", function () {
+        showModal("modalAddUser", "Ajouter un abonné", `
+            <form id="addUserForm">
+                <div class="form-group">
+                    <label for="userEmail">Email :</label>
+                    <input type="email" id="userEmail" class="form-control" placeholder="Entrez l'email de l'abonné" required>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Ajouter</button>
+            </form>
+        `);
+
+        document.getElementById("addUserForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = document.getElementById("userEmail").value;
+
+            fetch("http://localhost:3000/api/user/ajout", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ email }),
+            })
+                .then(response => {
+                    if (response.ok) {
+                        showModal("modalSuccess", "Succès", "<p>Abonné ajouté avec succès !</p>");
+                        location.reload();
+                    } else {
+                        showModal("modalError", "Erreur", "<p>Erreur lors de l'ajout de l'abonné.</p>");
+                    }
+                })
+                .catch(error => {
+                    console.error("Erreur:", error);
+                    showModal("modalError", "Erreur", "<p>Erreur de connexion au serveur.</p>");
+                });
+        });
+    });
+
+    function handleViewAction(id) {
+        fetch(`http://localhost:3000/api/user/${id}`)
+            .then(response => response.json())
+            .then(user => {
+                user = user.abonne[0];
+                showModal("modalView", "Informations de l'abonné", `
+                    <p><strong>Email :</strong> ${user.email}</p>
+                    <p><strong>Date d'inscription :</strong> Le ${formatDate(user.date_abonnement)}</p>
+                `);
+            });
+    }
+
+    function handleEditAction(id) {
+        fetch(`http://localhost:3000/api/user/${id}`)
+            .then(response => response.json())
+            .then(user => {
+                user = user.abonne[0];
+                showModal("modalEdit", "Modifier l'abonné", `
+                    <form id="editForm">
+                        <label>Email :</label>
+                        <input type="email" id="editEmail" value="${user.email}" class="form-control">
+                        <button type="submit" class="btn btn-primary mt-3">Modifier</button>
+                    </form>
+                `);
+                document.getElementById("editForm").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const email = document.getElementById("editEmail").value;
+
+                    fetch(`http://localhost:3000/api/user/modifier/${id}`, {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ email }),
+                    }).then(() => {
+                        showModal("modalSuccess", "Succès", "<p>Abonné modifié avec succès !</p>");
+                        location.reload();
+                    });
+                });
+            });
+    }
+
+    function handleDeleteAction(id, email) {
+        showModal("modalDelete", "Supprimer l'abonné", `
+            <p>Voulez-vous vraiment supprimer l'abonné suivant ?</p>
+            <p><strong>Email :</strong> ${email}</p>
+            <button id="confirmDelete" class="btn btn-danger">Confirmer</button>
+        `);
+
+        document.getElementById("confirmDelete").addEventListener("click", function () {
+            fetch(`http://localhost:3000/api/user/supprimer/${id}`, {
+                method: "DELETE",
+            }).then(() => {
+                showModal("modalSuccess", "Succès", "<p>L'abonné a été supprimé avec succès.</p>");
+                location.reload();
+            });
+        });
+    }
+
+    function showModal(modalId, title, content) {
+        let modal = document.getElementById(modalId);
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = modalId;
+            modal.className = "modal fade";
+            modal.innerHTML = `
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">${title}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">x</button>
+                        </div>
+                        <div class="modal-body">${content}</div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        } else {
+            modal.querySelector(".modal-title").textContent = title;
+            modal.querySelector(".modal-body").innerHTML = content;
+        }
+        new bootstrap.Modal(modal).show();
+    }
+
+    function pad(number){
+      return number < 10 ? '0' + number : number;
+    }
+    function formatDate(dateString) {
+        const dateObj = new Date(dateString);
+        let year = dateObj.getFullYear();
+        let month = pad(dateObj.getMonth() + 1);
+        let day = pad(dateObj.getDate());
+        let hours = pad(dateObj.getHours());
+        let minutes = pad(dateObj.getMinutes());
+        let seconds = pad(dateObj.getSeconds());
+        let formattedDate = `${day}/${month}/${year}, ${hours}:${minutes}:${seconds}`;
+        return formattedDate;
+    }
+
 });
 </script>
-
-
 
 {% endblock %}
