@@ -467,6 +467,9 @@ def delete_bailleur(request, id, bailleur_id):
     else:
         return redirect('projet' , id)
 
+def create_newsletters(request):
+    return render(request, 'admin/create_newsletter.html')
+
 def newsletters(request):
     return render(request, 'admin/newsletter.html')
 
