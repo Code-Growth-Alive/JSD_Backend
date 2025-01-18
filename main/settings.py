@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     # modules suplémentaire
     'django_summernote',
     'django_countries',
+    'social_share',
     # apps internes
     'client.apps.ClientConfig',
     'dashboard.apps.DashboardConfig',
