@@ -31,7 +31,7 @@ INSTALLED_APPS = [
     # modules suplémentaire
     'django_summernote',
     'django_countries',
-    'social_share',
+    'django_social_share',
     # apps internes
     'client.apps.ClientConfig',
     'dashboard.apps.DashboardConfig',
@@ -194,7 +194,7 @@ AUTH_USER_MODEL = "user.User"
 LOGIN_URL = "login"
 LOGOUT_URL = "logout"
 
-""""
+
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -212,6 +212,6 @@ LOGGING = {
             'propagate': True,
         },
     },
-}"""
+}
 
 CSRF_COOKIE_SECURE = True
