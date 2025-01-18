@@ -204,9 +204,12 @@
                                 <i class="fa fa-heart" aria-hidden="true"></i>
                                 <span><a href="{% url 'like_article' article.id %}">J'aime</a></span>
                                 {% load social_share %}
-                                {% post_to_facebook "{{ article.short }}" article.get_absolute_url "Facebook" %}
+                                <span>
+                                {% post_to_facebook article.get_absolute_url "Facebook" %}
                                 {% post_to_linkedin "{{ article.short }}" article.get_absolute_url %}
+                                {% post_to_whatsapp article.get_absolute_url "Whatsapp" %}
                                 {% post_to_telegram "{{ article.short }}" article.get_absolute_url "Telegram" %}
+                                </span>
                             </div>
                         </div>
                         <div class="comment-box">
