@@ -54,6 +54,7 @@ urlpatterns = [
     path('volontaire/<int:id>/archive/', archive_volontaire, name='archive_volontaire'),
     # newsletter
     path('newsletter/', newsletters, name='newsletters'),
+    path('newsletter/create/', create_newsletters, name='create_newsletters'),
     # donations
     path('donations/', view_donations, name='donations'),
     path('donation/<int:id>/', view_donation, name='donation'),
