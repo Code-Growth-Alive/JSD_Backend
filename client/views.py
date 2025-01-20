@@ -18,6 +18,7 @@ categories = set(Article.objects.values_list('categories', flat=True).filter(sta
 categories = sorted(categories)
 
 footer_articles = Article.objects.order_by('-views').filter(status='Terminée')[:2]
+
 recent_articles = Article.objects.order_by('-created_at').filter(status='Terminée')[:3]
 
 register = template.Library()
