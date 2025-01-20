@@ -171,8 +171,27 @@ class Projet(models.Model):
 class ProjetImage(models.Model):
     projet = models.ForeignKey(Projet, related_name='images', on_delete=models.CASCADE)
     image = models.ImageField(upload_to=rename_file_1)
-    
+        
+class Campaign(models.Model):
+    nom = models.CharField(max_length=256)
+    description = models.TextField()
+    objectif = models.FloatField()  # Montant cible
+    collecte = models.FloatField(default=0)  # Montant collecté
+    debut = models.DateField()
+    fin = models.DateField()
+    visible = models.BooleanField(default=True)
+
+    def progression(self):
+        return (self.collecte / self.objectif) * 100 if self.objectif > 0 else 0
+
+    def __str__(self):
+        return f"Campagne: {self.nom} ({self.collecte}/{self.objectif})"
+
+    class Meta:
+        ordering = ('-debut',)
+        
 class Donation(models.Model):
+    campagne = models.ForeignKey(Campaign, on_delete=models.CASCADE, related_name='donations', null=True, blank=True)
     nom = models.CharField(max_length=256, default='Anonyme')
     email = models.EmailField()
     created_at = models.DateTimeField(auto_now_add=True)
@@ -181,6 +200,6 @@ class Donation(models.Model):
 
     def __str__(self):
         return f"Donation: {self.nom} - {self.created_at}"
-    
+
     class Meta:
         ordering = ('-created_at',)
