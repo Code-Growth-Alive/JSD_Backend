@@ -14,11 +14,11 @@ from django.http import HttpResponseRedirect, JsonResponse
 from datetime import datetime
 from django.utils.timezone import make_aware
 
-categories = set(Article.objects.filter(status='Terminée').values_list('categories', flat=True))
+categories = set(Article.objects.values_list('categories', flat=True).filter(status='Terminée'))
 categories = sorted(categories)
 
-footer_articles = Article.objects.filter(status='Terminée').order_by('-views')[:2]
-recent_articles = Article.objects.filter(status='Terminée').order_by('-created_at')[:3]
+footer_articles = Article.objects.order_by('-views').filter(status='Terminée')[:2]
+recent_articles = Article.objects.order_by('-created_at').filter(status='Terminée')[:3]
 
 register = template.Library()
 

@@ -194,7 +194,7 @@
     const addUserBtn = document.getElementById("addUserBtn");
     const searchInput = document.getElementById("searchInput");
 
-    fetch("http://localhost:3000/api/user")
+    fetch("https://jsd.codegrowthalive.com/api/user")
         .then(response => response.json())
         .then(data => {
             const abonnes = data.abonnes;
@@ -268,7 +268,7 @@
             e.preventDefault();
             const email = document.getElementById("userEmail").value;
 
-            fetch("http://localhost:3000/api/user/ajout", {
+            fetch("https://jsd.codegrowthalive.com/api/user/ajout", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -291,7 +291,7 @@
     });
 
     function handleViewAction(id) {
-        fetch(`http://localhost:3000/api/user/${id}`)
+        fetch(`https://jsd.codegrowthalive.com/api/user/${id}`)
             .then(response => response.json())
             .then(user => {
                 user = user.abonne[0];
@@ -303,7 +303,7 @@
     }
 
     function handleEditAction(id) {
-        fetch(`http://localhost:3000/api/user/${id}`)
+        fetch(`https://jsd.codegrowthalive.com/api/user/${id}`)
             .then(response => response.json())
             .then(user => {
                 user = user.abonne[0];
@@ -318,7 +318,7 @@
                     e.preventDefault();
                     const email = document.getElementById("editEmail").value;
 
-                    fetch(`http://localhost:3000/api/user/modifier/${id}`, {
+                    fetch(`https://jsd.codegrowthalive.com/api/user/modifier/${id}`, {
                         method: "PUT",
                         headers: {
                             "Content-Type": "application/json",
@@ -340,7 +340,7 @@
         `);
 
         document.getElementById("confirmDelete").addEventListener("click", function () {
-            fetch(`http://localhost:3000/api/user/supprimer/${id}`, {
+            fetch(`https://jsd.codegrowthalive.com/api/user/supprimer/${id}`, {
                 method: "DELETE",
             }).then(() => {
                 showModal("modalSuccess", "Succès", "<p>L'abonné a été supprimé avec succès.</p>");
