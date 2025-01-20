@@ -588,6 +588,5 @@ def delete_partenaire(request, id):
     else:
         return redirect('bailleurs')
     
-
 #Campagne de donation
 
