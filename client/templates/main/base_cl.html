@@ -50,60 +50,57 @@
     <body>
       <style>
         .carousel-wrapper {
-          overflow: hidden;
-          position: relative;
-          width: 100%;
-          border: 1px solid #ddd;
-          border-radius: 8px;
-          padding: 10px 0;
-          background-color: #f9f9f9;
-        }
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    padding: 10px 0;
+}
 
-        .carousel-items {
-            display: flex;
-            animation: scroll 15s linear infinite;
-            align-items: center;
-            gap: 20px; /* Adds spacing between items */
-        }
+.carousel-items {
+    display: flex;
+    animation: scroll 15s linear infinite;
+    gap: 30px; /* Adds spacing between items */
+}
 
-        .carousel-item {
-            flex: 0 0 auto;
-            text-align: center;
-            width: 150px; /* Ensures consistent sizing */
-            transition: transform 0.3s ease;
-        }
+.carousel-item {
+    flex: 0 0 auto;
+    text-align: center;
+    width: 150px; /* Consistent width for all items */
+}
 
-        .carousel-item img {
-            max-width: 100%;
-            height: auto;
-            transition: transform 0.3s ease;
-        }
+.carousel-item img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px; /* Space between the image and the link */
+    transition: transform 0.3s ease;
+}
 
-        .carousel-item:hover img {
-            transform: scale(1.1);
-        }
+.carousel-item img:hover {
+    transform: scale(1.1); /* Subtle hover effect */
+}
 
-        .carousel-item .btn {
-            font-size: 0.85rem;
-            padding: 5px 10px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
+.visit-link {
+    color: #0056b3; /* Blue color for the text */
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 10px;
+    display: inline-block;
+}
 
-        .carousel-item .btn:hover {
-            background-color: #0056b3;
-            color: #fff;
-        }
+.visit-link:hover {
+    text-decoration: underline;
+}
 
-        @keyframes scroll {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-100%);
-            }
-        }
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
 
       </style>
         <header class="header">
@@ -306,13 +303,13 @@
             document.addEventListener("DOMContentLoaded", () => {
                 const carousel = document.querySelector("#bailleursCarousel");
                 const items = [...carousel.children]; // Collect items
-                const totalWidth = carousel.scrollWidth;
                         
-                // Duplicate items until the carousel width exceeds the container width
-                while (carousel.scrollWidth < totalWidth * 2) {
+                // Duplicate items dynamically to create an infinite chain
+                while (carousel.scrollWidth < carousel.parentNode.offsetWidth * 2) {
                     items.forEach(item => carousel.appendChild(item.cloneNode(true)));
                 }
             });
+
 
         </script>
     </body>

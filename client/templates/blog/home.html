@@ -304,26 +304,21 @@
         </div>
         <div class="row">
             <div class="carousel-wrapper">
-                <div id="bailleursCarousel" class="carousel-items d-flex">
+                <div id="bailleursCarousel" class="carousel-items d-flex align-items-center">
                     {% for art in bailleurs %}
                     <div class="carousel-item text-center">
                         <img src="{{ art.logo.url }}" 
-                             class="img-fluid rounded mx-auto d-block shadow-sm" 
+                             class="img-fluid rounded mx-auto d-block" 
                              alt="{{ art.nom }}" 
                              style="max-height: 100px; object-fit: contain;">
                         {% if art.lien %}
-                        <a href="{{ art.lien }}" target="_blank" class="btn btn-primary btn-sm mt-2">
-                            Visiter le site
+                        <a href="{{ art.lien }}" target="_blank" class="visit-link d-block mt-2">
+                            VISITER LE SITE
                         </a>
                         {% endif %}
                     </div>
                     {% endfor %}
                 </div>
-            </div>
-        </div>
-        <div class="row mt-4">
-            <div class="text-center w-100">
-                <a href="{% url 'projets' %}" class="btn btn-outline-primary">Voir tous les projets</a>
             </div>
         </div>
     </div>
