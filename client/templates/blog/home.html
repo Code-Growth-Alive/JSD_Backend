@@ -393,10 +393,13 @@ document.addEventListener("DOMContentLoaded", () => {
     carousel.style.animationDuration = `${duration}s`;
 });
 </script>
+
+{% if messages %}
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         $('#successModal').modal('show');
     });
 </script>
+{% endif %}
 
 {% endblock %}

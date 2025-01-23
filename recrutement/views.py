@@ -266,7 +266,7 @@ def client_job_submission(request, id):
         
         send_email(email, subject, message)
         
-        
+        clear_messages(request)
         
         messages.success(request, 'Votre candidature a été soumise avec succès.')
 
