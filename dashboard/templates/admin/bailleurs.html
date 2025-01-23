@@ -46,7 +46,7 @@
                                     {% for bailleur in bailleurs %}
                                     <tr>
                                         <td><img src="{{ bailleur.logo.url }}" alt="{{ bailleur.nom }}" style="height: 50px;"></td>
-                                        <td>{{ bailleur.nom }}</td>
+                                        <td>{{ bailleur.nom|truncatechars:30 }}</td>
                                         <td>{{ bailleur.lien }}</td>
                                         <td>
                                             <a href="{{ bailleur.lien }}" class="btn btn-success btn-sm">Visiter</a>
