@@ -193,6 +193,7 @@ def job_offer_update(request, id):
     
     return render(request, 'admin/job_offer_create.html', context)
 
+
 def clear_messages(request):
     storage = messages.get_messages(request)
     storage.used = True
