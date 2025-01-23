@@ -339,7 +339,7 @@ def admin_projet(request, id):
     
     title = 'Projet'
     projet = Projet.objects.get(id=id)
-    bailleurs = Partenaire.objects.filter(projet=projet)
+    bailleurs = projet.bailleurs.all()
     
     context = {
         'projet': projet,
@@ -369,6 +369,7 @@ def create_projet(request):
         if form.is_valid():
             projet = form.save(commit=False)
             projet.save()
+            form.save_m2m()
             
             thumbnails = request.FILES.getlist('thumbnails')
             for thumbnail in thumbnails:
