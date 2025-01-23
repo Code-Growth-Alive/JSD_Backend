@@ -43,7 +43,9 @@
                         <div class="event-info" style="height: 330px;">
                             <h4><a href="{% url 'offre' offer.id %}">{{ offer.poste }}</a></h4>
                             <p>{{ offer.description|truncatewords:20 }}</p>
-                            {% if offer.deadline|days_until_deadline < 10 %}
+                            {% if offer.deadline|days_until_deadline < 0 %}
+                                <div class="banner-expiring-soon">Expirée</div>
+                            {% elif offer.deadline|days_until_deadline < 10 %}
                                 <div class="banner-expiring-soon">Expire bientôt</div>
                             {% endif %}</li>
                             <span class="{% if offer.deadline|days_until_deadline < 10 %}red-text{% endif %}">

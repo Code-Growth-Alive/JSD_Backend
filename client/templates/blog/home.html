@@ -1,6 +1,7 @@
 {% extends "main/base_cl.html" %}
 
 {% load static %}
+{% load custom_filters %}
 
 {% block title %}Home{% endblock %}
 
@@ -341,7 +342,11 @@
                             <div>
                                 <h4 class="mb-2">{{ art.poste }}</h4>
                                 <div style="color:#3eb6ff; margin-top: 1rem; margin-bottom: 1rem;">
-                                    <span><i class="fa fa-clock-o" aria-hidden="true"></i> {{ art.deadline|timeuntil }} avant clôture</span>
+                                    {% if art.deadline|days_until_deadline < 0 %}
+                                    <span class="text-danger"><i class="fa fa-clock-o" aria-hidden="true"></i> Expirée</span>
+                                    {% else %}
+                                    <span class=""><i class="fa fa-clock-o" aria-hidden="true"></i> {{ art.deadline|timeuntil }} avant clôture</span>
+                                    {% endif %}
                                 </div>
                                 <p>{{ art.description|truncatechars:180 }}</p>
                             </div>
