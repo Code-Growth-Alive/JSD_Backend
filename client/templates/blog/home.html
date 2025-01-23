@@ -294,7 +294,7 @@
     <br><br><br>
     <div class="container">
         <div class="row">
-            <div class="section-heading">
+            <div class="section-heading text-center mb-4">
                 <h3>Ils nous font confiance !</h3>
                 <p>
                     Nous sommes fiers de collaborer avec des partenaires de confiance qui partagent nos valeurs et notre vision.
@@ -303,33 +303,30 @@
             </div>
         </div>
         <div class="row">
-            <div class="causes">
-                {% if bailleurs.exists %}
-                <div class="carousel-wrapper">
-                    <div id="bailleursCarousel" class="carousel-items d-flex">
-                        {% for art in bailleurs %}
-                        <div class="carousel-item">
-                            <img src="{{ art.logo.url }}" 
-                                 class="img-fluid rounded mx-auto d-block" 
-                                 alt="{{ art.nom }}" 
-                                 style="max-height: 100px; object-fit: contain;">
-                            {% if art.lien %}
-                            <a href="{{ art.lien }}" target="_blank" class="btn btn-light mt-2">Visiter</a>
-                            {% endif %}
-                        </div>
-                        {% endfor %}
+            <div class="carousel-wrapper">
+                <div id="bailleursCarousel" class="carousel-items d-flex">
+                    {% for art in bailleurs %}
+                    <div class="carousel-item text-center">
+                        <img src="{{ art.logo.url }}" 
+                             class="img-fluid rounded mx-auto d-block shadow-sm" 
+                             alt="{{ art.nom }}" 
+                             style="max-height: 100px; object-fit: contain;">
+                        {% if art.lien %}
+                        <a href="{{ art.lien }}" target="_blank" class="btn btn-primary btn-sm mt-2">
+                            Visiter le site
+                        </a>
+                        {% endif %}
                     </div>
+                    {% endfor %}
                 </div>
-                {% else %}
-                <p>Aucun partenaire n'est disponible pour le moment.</p>
-                {% endif %}
             </div>
         </div>
-        <div class="load-all-element mt-4">
-            <a href="{% url 'projets' %}" class="btn btn-primary">Voir tous les projets</a>
+        <div class="row mt-4">
+            <div class="text-center w-100">
+                <a href="{% url 'projets' %}" class="btn btn-outline-primary">Voir tous les projets</a>
+            </div>
         </div>
     </div>
-    
     <br><br><br>
     <div class="container">
         <div class="row">

@@ -50,20 +50,27 @@
     <body>
       <style>
         .carousel-wrapper {
-            overflow: hidden;
-            position: relative;
-            width: 100%;
+          overflow: hidden;
+          position: relative;
+          width: 100%;
+          border: 1px solid #ddd;
+          border-radius: 8px;
+          padding: 10px 0;
+          background-color: #f9f9f9;
         }
 
         .carousel-items {
             display: flex;
-            animation: scroll 20s linear infinite;
+            animation: scroll 15s linear infinite;
+            align-items: center;
+            gap: 20px; /* Adds spacing between items */
         }
 
         .carousel-item {
             flex: 0 0 auto;
-            margin: 0 10px;
             text-align: center;
+            width: 150px; /* Ensures consistent sizing */
+            transition: transform 0.3s ease;
         }
 
         .carousel-item img {
@@ -72,8 +79,21 @@
             transition: transform 0.3s ease;
         }
 
-        .carousel-item img:hover {
+        .carousel-item:hover img {
             transform: scale(1.1);
+        }
+
+        .carousel-item .btn {
+            font-size: 0.85rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .carousel-item .btn:hover {
+            background-color: #0056b3;
+            color: #fff;
         }
 
         @keyframes scroll {
@@ -84,6 +104,7 @@
                 transform: translateX(-100%);
             }
         }
+
       </style>
         <header class="header">
 			      <div class="mainmenu-area" id="menu-fixed">
@@ -281,6 +302,18 @@
             image.addEventListener("click", () => {
               image.classList.toggle("active");
             });
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const carousel = document.querySelector("#bailleursCarousel");
+                const items = [...carousel.children]; // Collect items
+                const totalWidth = carousel.scrollWidth;
+                        
+                // Duplicate items until the carousel width exceeds the container width
+                while (carousel.scrollWidth < totalWidth * 2) {
+                    items.forEach(item => carousel.appendChild(item.cloneNode(true)));
+                }
+            });
+
         </script>
     </body>
 </html>
