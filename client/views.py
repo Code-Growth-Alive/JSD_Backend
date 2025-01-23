@@ -33,13 +33,14 @@ def timeuntil(value):
 def home(request):
     offers = JobOffer.objects.filter(deadline__gte=today, archive=False).order_by('-dateEmission')[:3]
     projets = Projet.objects.order_by('-created_at')[:3]
-    bailleurs = ''
+    bailleurs = Partenaire.objects.all()
     context = {
         'offers': offers,
         'projets': projets,
         'recent_articles': recent_articles,
         'categories': categories,
         'footer_articles': footer_articles,
+        'bailleurs': bailleurs,
     }
     return render(request, 'blog/home.html', context)
 
