@@ -31,7 +31,7 @@ def timeuntil(value):
     return timesince(now, value)
 
 def home(request):
-    offers = JobOffer.objects.filter(deadline__gte=today, archive=False).order_by('-dateEmission')[:3]
+    offers = JobOffer.objects.filter(archive=False).order_by('-dateEmission')[:3]
     projets = Projet.objects.order_by('-created_at')[:3]
     bailleurs = Partenaire.objects.all()
     context = {
