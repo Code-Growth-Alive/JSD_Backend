@@ -43,7 +43,9 @@
                         <div class="event-info" style="height: 330px;">
                             <h4><a href="{% url 'volontaire' offer.id %}">{{ offer.poste }}</a></h4>
                             <p>{{ offer.description|truncatewords:20 }}</p>
-                            {% if offer.deadline|days_until_deadline < 10 %}
+                            {% if offer.deadline|days_until_deadline < 0 %}
+                                <div class="banner-expiring-soon">Expirée</div>
+                            {% elif offer.deadline|days_until_deadline < 10 %}
                                 <div class="banner-expiring-soon">Expire bientôt</div>
                             {% endif %}</li>
                             <span class="{% if offer.deadline|days_until_deadline < 10 %}red-text{% endif %}">
@@ -113,8 +115,10 @@
                             <div class="description-content">
                                 <div class="causes-parcentence-box event-info-box">
                                     <h4>Informations sur l'offre</h4>
-                                    {% if offre.deadline|days_until_deadline < 10 %}
-                                        <p class="banner-expiring-soon">Expire bientôt</p>
+                                    {% if offre.deadline|days_until_deadline < 0 %}
+                                        <div class="banner-expiring-soon">Expirée</div>
+                                    {% elif offre.deadline|days_until_deadline < 10 %}
+                                        <div class="banner-expiring-soon">Expire bientôt</div>
                                     {% endif %}
                                     <ul class="causes-parcentence-list">
                                         <li><span>Émission</span>: {{ offre.dateEmission }}</li>
@@ -122,7 +126,9 @@
                                             <span>Deadline</span>: {{ offre.deadline }} 
                                         </li>
                                     </ul>
+                                    {% if offre.deadline|days_until_deadline > 0 %}
                                     <a href="{% url 'job_submit' offre.id %}" class="button">Devenez bénévole</a>
+                                    {% endif %}
                                 </div>
                                 <div class="single-description">
                                     <h4 class="description-title">Description de l'offre</h4>

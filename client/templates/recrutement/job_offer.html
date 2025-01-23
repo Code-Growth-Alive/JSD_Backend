@@ -113,8 +113,10 @@
                             <div class="description-content">
                                 <div class="causes-parcentence-box event-info-box">
                                     <h4>Informations sur l'offre</h4>
-                                    {% if offre.deadline|days_until_deadline < 10 %}
-                                        <p class="banner-expiring-soon">Expire bientôt</p>
+                                    {% if offre.deadline|days_until_deadline < 0 %}
+                                        <div class="banner-expiring-soon">Expirée</div>
+                                    {% elif offre.deadline|days_until_deadline < 10 %}
+                                        <div class="banner-expiring-soon">Expire bientôt</div>
                                     {% endif %}
                                     <ul class="causes-parcentence-list">
                                         <li><span>Émission</span>: {{ offre.dateEmission }}</li>
@@ -122,7 +124,9 @@
                                             <span>Deadline</span>: {{ offre.deadline }} 
                                         </li>
                                     </ul>
+                                    {% if offre.deadline|days_until_deadline > 0 %}
                                     <a href="{% url 'job_submit' offre.id %}" class="button">Postuler Maintenant</a>
+                                    {% endif %}
                                 </div>
                                 <div class="single-description">
                                     <h4 class="description-title">Description de l'offre</h4>
