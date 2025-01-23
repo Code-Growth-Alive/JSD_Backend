@@ -31,6 +31,9 @@ class JobOffer(models.Model):
     
     def archived(self):
         self.archive = True
+    
+    def unarchived(self):
+        self.archive = False
         
     def save(self, *args, **kwargs):
         if not self.code:
