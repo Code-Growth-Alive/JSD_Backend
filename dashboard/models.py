@@ -191,7 +191,7 @@ class Campaign(models.Model):
         ordering = ('-debut',)
         
 class Donation(models.Model):
-    campagne = models.ForeignKey(Campaign, on_delete=models.CASCADE, related_name='donations', null=True, blank=True)
+    # campagne = models.ForeignKey(Campaign, on_delete=models.CASCADE, related_name='donations', null=True, blank=True)
     nom = models.CharField(max_length=256, default='Anonyme')
     email = models.EmailField()
     created_at = models.DateTimeField(auto_now_add=True)

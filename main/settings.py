@@ -14,7 +14,7 @@ with open("./secret_key.txt") as f:
     SECRET_KEY = f.read().strip()
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '10.0.0.48', 'jsdgrandslacs.org', 'www.jsdgrandslacs.org']
 
@@ -194,7 +194,7 @@ AUTH_USER_MODEL = "user.User"
 LOGIN_URL = "login"
 LOGOUT_URL = "logout"
 
-
+"""
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -213,5 +213,5 @@ LOGGING = {
         },
     },
 }
-
+"""
 CSRF_COOKIE_SECURE = True

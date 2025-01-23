@@ -39,5 +39,5 @@ class PartenaireForm(forms.ModelForm):
         widgets = {
             'lien': forms.TextInput(attrs={'class': 'form-control'}),
             'nom': forms.TextInput(attrs={'class': 'form-control'}),
-            'logo': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"jpg jpeg png", 'name':"logo"}),
+            'logo': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"jpg jpeg png webp", 'name':"logo"}),
         }
