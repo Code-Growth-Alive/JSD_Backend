@@ -281,6 +281,7 @@ def client_job_offers(request):
     paginator = Paginator(offers_list, 9)
     
     page = request.GET.get('page')
+    
     try:
         offers = paginator.page(page)
     except PageNotAnInteger:

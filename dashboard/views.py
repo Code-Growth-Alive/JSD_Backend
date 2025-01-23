@@ -540,7 +540,7 @@ def create_partenaire(request):
             if next_url:
                 return HttpResponseRedirect(next_url)
             else:
-                return redirect('home')
+                return redirect('bailleurs')
     
     else:
         form = PartenaireForm()
