@@ -193,6 +193,10 @@ def job_offer_update(request, id):
     
     return render(request, 'admin/job_offer_create.html', context)
 
+def clear_messages(request):
+    storage = messages.get_messages(request)
+    storage.used = True
+
 def client_job_submission(request, id):
     title = 'Soumettre'
     job_offer = get_object_or_404(JobOffer, id=id)
@@ -260,6 +264,8 @@ def client_job_submission(request, id):
         """
         
         send_email(email, subject, message)
+        
+        
         
         messages.success(request, 'Votre candidature a été soumise avec succès.')
 
