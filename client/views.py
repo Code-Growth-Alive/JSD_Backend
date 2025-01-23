@@ -5,7 +5,7 @@ from django import template
 from django.utils.timesince import timesince
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.urls import reverse
-from dashboard.models import Article, Comment, Projet, Partenaire, ArticleImage
+from dashboard.models import Article, Comment, Projet, Partenaire, ArticleImage, Partenaire
 from user.models import *
 from recrutement.models import JobOffer, JobSubmission
 from django.db.models import Q
@@ -33,6 +33,7 @@ def timeuntil(value):
 def home(request):
     offers = JobOffer.objects.filter(deadline__gte=today, archive=False).order_by('-dateEmission')[:3]
     projets = Projet.objects.order_by('-created_at')[:3]
+    bailleurs = ''
     context = {
         'offers': offers,
         'projets': projets,
