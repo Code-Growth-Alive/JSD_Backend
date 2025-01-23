@@ -262,11 +262,8 @@ def client_job_submission(request, id):
         send_email(email, subject, message)
         
         messages.success(request, 'Votre candidature a été soumise avec succès.')
-        previous_url = request.META.get('HTTP_REFERER')
-        if previous_url:
-            return redirect(previous_url)
-        else:
-            return redirect(reverse('offre', args=[job_offer.id]))
+
+        return redirect('home')
 
     
     context = {
