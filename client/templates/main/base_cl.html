@@ -48,6 +48,43 @@
     </head>
 
     <body>
+      <style>
+        .carousel-wrapper {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .carousel-items {
+            display: flex;
+            animation: scroll 20s linear infinite;
+        }
+
+        .carousel-item {
+            flex: 0 0 auto;
+            margin: 0 10px;
+            text-align: center;
+        }
+
+        .carousel-item img {
+            max-width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .carousel-item img:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+      </style>
         <header class="header">
 			      <div class="mainmenu-area" id="menu-fixed">
 				      <div class="container">
@@ -245,6 +282,5 @@
               image.classList.toggle("active");
             });
         </script>
-        
     </body>
 </html>
