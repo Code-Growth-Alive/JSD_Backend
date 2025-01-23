@@ -5,6 +5,8 @@ from django.utils.timezone import now
 from uuid import uuid4
 import re
 from django.utils.translation import gettext_lazy as _
+from django.db import models
+from django.utils.text import slugify
 
 
 def string_to_slug(text):
@@ -115,9 +117,6 @@ class Comment(models.Model):
 
     class Meta:
         ordering = ('-created_at',)
-        
-from django.db import models
-from django.utils.text import slugify
 
 class Partenaire(models.Model):
     nom = models.CharField(max_length=256)
@@ -130,22 +129,21 @@ class Partenaire(models.Model):
     def get_absolute_url(self):
         return f"/{slugify(self.nom)}/"
 
-# ==> ERROR
-
     def get_projets_count(self):
-        return self.projet.count()
-    
+        return self.projets.count()  # Use 'projets' to match the related_name
+
     def get_projets(self):
-        return self.projet.all()
+        return self.projets.all()  # Use 'projets' to match the related_name
 
     class Meta:
         ordering = ('nom',)
+
 
 class Projet(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     nom = models.CharField(max_length=256)
     description = models.TextField()
-    bailleurs = models.ManyToManyField(Partenaire, related_name='projet', blank=True)
+    bailleurs = models.ManyToManyField(Partenaire, related_name='projets', blank=True)  # Use 'projets' as related_name
     short = models.CharField(max_length=400, default="Il n'y a pas de brève description.")
 
     def __str__(self):
@@ -160,8 +158,6 @@ class Projet(models.Model):
     def get_bailleurs_count(self):
         return self.bailleurs.count()
     
-    
-            
     def unlink_bailleur(self, bailleur):
         self.bailleurs.remove(bailleur)
 
