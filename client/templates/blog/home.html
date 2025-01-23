@@ -312,9 +312,11 @@
                              alt="{{ art.nom }}" 
                              style="max-height: 100px; object-fit: contain;">
                         {% if art.lien %}
+                        <p>
                         <a href="{{ art.lien }}" target="_blank" class="visit-link d-block mt-2">
                             VISITER LE SITE
                         </a>
+                        </p>
                         {% endif %}
                     </div>
                     {% endfor %}
@@ -353,12 +355,23 @@
                 <p>Aucune offre n'est disponible pour le moment.</p>
                 {% endfor %}
             </div>
-            <div class="load-all-element">
-                <a href="{% url 'offres' %}" class="button">Plus d'offres</a>
-            </div>
         </div>
     </div>
 </section>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const carousel = document.querySelector("#bailleursCarousel");
+    const items = [...carousel.children]; // Collect items
 
-
+    // Duplicate items dynamically to create an infinite loop
+    items.forEach(item => {
+        const clone = item.cloneNode(true);
+        carousel.appendChild(clone); // Append cloned items
+    });
+  
+    // Adjust animation duration based on item count
+    const duration = items.length * 2; // Adjust based on number of items
+    carousel.style.animationDuration = `${duration}s`;
+});
+</script>
 {% endblock %}
