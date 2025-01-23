@@ -52,9 +52,11 @@ def archive_job_offer(request, id):
     offer.save()
     return redirect('admin_job_offer', id=id)
 
-def dearchive_job_offer(request, id):
+def unarchive_job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
-    
+    offer.unarchived()
+    offer.save()
+    return redirect('admin_job_offer', id=id)
 
 def job_submission_offer(request, id):
     offer = get_object_or_404(JobOffer, id=id)
