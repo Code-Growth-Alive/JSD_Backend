@@ -29,21 +29,31 @@
     </div>
 </section>
 
-<!-- Team List Section -->
-<section class="section py-5 team-list">
+<section class="section all-team-member p-90">
     <div class="container">
-        <div class="row justify-content-center">
+        <div class="row">
             {% for test in users %}
-            <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
-                <div class="card text-center border-primary h-100">
-                    <div class="card-body mb-3">
-                        <img src="{{ test.thumbnail.url }}" class="card-img-top rounded-circle mx-auto mb-3" alt="Photo de {{ test.first_name }}" style="height: 150px; width: 150px; object-fit: cover;">
-                        <h4 class="card-title">{{ test.first_name }} {{ test.last_name }}</h4>
-                        <p class="card-text">{{ test.titre }}</p>
-                        <p class="card-text">Téléphone: {{ test.phone }}</p>
-                        <hr>
-                        <p class="card-text">{{ test.description|truncatechars:100 }}</p> <!-- Truncate long text -->
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <div class="single-member">
+                    <div class="member-image">
+                        <img src="{{ test.thumbnail.url }}" alt="Photo de {{ test.first_name }}">
                     </div>
+                    <div class="member-info">
+                        {% if test.first_name or test.last_name %}
+                            <h4><a href="">{{ test.first_name }} {{ test.last_name }}</a></h4>
+                        {% else %}
+                            <h4><a href="">{{ test.username }}</a></h4>
+                        {% endif %}
+                        <h5>{{ test.titre }}</h5>
+                        <h5><i class="fa fa-phone"></i>{{ test.phone }}</h5>
+                    </div>
+                    <div class="member-social-link">
+                        <a href="#" class="fa fa-facebook" aria-hidden="true"></a>
+                        <a href="#" class="fa fa-twitter" aria-hidden="true"></a>
+                        <a href="#" class="fa fa-google-plus" aria-hidden="true"></a>
+                        <a href="#" class="fa fa-instagram" aria-hidden="true"></a>
+                        <a href="#" class="fa fa-behance" aria-hidden="true"></a>
+                    </div>                            
                 </div>
             </div>
             {% empty %}
@@ -51,7 +61,7 @@
             {% endfor %}
         </div>
     </div>
-</section>
+</section>   
 
 {% else %}
 <section class="breadcrumb-section">
