@@ -34,34 +34,40 @@
         <div class="row">
             {% for test in users %}
             <div class="col-md-3 col-sm-6 col-xs-12">
-                <div class="single-member">
-                    <div class="member-image">
-                        <img src="{{ test.thumbnail.url }}" alt="Photo de {{ test.first_name }}">
+                <div class="single-member card shadow-sm border-0 p-3 text-center mt-3" >
+                    <div class="image mb-2" style="margin-top: 10px !important;">
+                        <img src="{{ test.thumbnail.url }}" alt="Photo de {{ test.first_name }}" class="img-fluid border border-secondary square-img">
                     </div>
                     <div class="member-info">
                         {% if test.first_name or test.last_name %}
-                            <h4><a href="">{{ test.first_name }} {{ test.last_name }}</a></h4>
+                            <h4 class="fw-bold mb-1"><a href="#" class="text-dark text-decoration-none">{{ test.first_name }} {{ test.last_name }}</a></h4>
                         {% else %}
-                            <h4><a href="">{{ test.username }}</a></h4>
+                            <h4 class="fw-bold mb-1"><a href="#" class="text-dark text-decoration-none">{{ test.username }}</a></h4>
                         {% endif %}
-                        <h5>{{ test.titre }}</h5>
-                        <h5><i class="fa fa-phone"></i>{{ test.phone }}</h5>
+                        <h5 class="text-muted mb-1"><i class="fa fa-briefcase me-1"></i> {{ test.titre }}</h5>
+                        <h5 class="text-muted"><i class="fa fa-phone me-1"></i> {{ test.phone }}</h5>
                     </div>
-                    <div class="member-social-link">
-                        <a href="#" class="fa fa-facebook" aria-hidden="true"></a>
-                        <a href="#" class="fa fa-twitter" aria-hidden="true"></a>
-                        <a href="#" class="fa fa-google-plus" aria-hidden="true"></a>
-                        <a href="#" class="fa fa-instagram" aria-hidden="true"></a>
-                        <a href="#" class="fa fa-behance" aria-hidden="true"></a>
-                    </div>                            
+                    <div class="member-description mt-3">
+                        <p class="text-secondary">{{ test.description }}</p>
+                    </div>
                 </div>
-            </div>
+            </div>      
+            
             {% empty %}
             <p class="text-center">Aucun utilisateur disponible...</p>
             {% endfor %}
         </div>
     </div>
 </section>   
+
+<style>
+    .square-img {
+        width: 120px !important; /* Taille de l'image */
+        height: 120px !important;
+        object-fit: cover !important; /* Garde les proportions tout en remplissant */
+        border-radius: 5px !important; /* Coins légèrement arrondis pour un effet moderne */
+    }
+</style>
 
 {% else %}
 <section class="breadcrumb-section">
