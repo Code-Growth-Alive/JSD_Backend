@@ -16,7 +16,7 @@ with open("./secret_key.txt") as f:
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '10.0.0.48', 'jsdgrandslacs.org', 'www.jsdgrandslacs.org']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '10.0.0.64', 'jsdgrandslacs.org', 'www.jsdgrandslacs.org']
 
 
 # Application definition
