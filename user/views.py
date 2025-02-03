@@ -71,6 +71,7 @@ def forget_password(request):
         
     return render(request, 'user/connexion.html', {'error': error, 'submitted': submitted, 'title': title})
 
+@login_required
 def create_user(request):
     title = 'Create'
     error = ''

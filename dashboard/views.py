@@ -150,6 +150,7 @@ def brouillon_article(request, id):
     else:
         return redirect('admin_article', id=id)
 
+@login_required
 def activer_comment(request, id):
     comment = get_object_or_404(Comment, id=id)
 
@@ -161,6 +162,7 @@ def activer_comment(request, id):
     else:
         return redirect('admin_article', id=comment.post.id)
     
+@login_required
 def desactiver_comment(request, id):
     comment = get_object_or_404(Comment, id=id)
 
@@ -300,6 +302,7 @@ def html_to_text(html):
     text = soup.get_text(separator='\n')
     return text
 
+@login_required
 def search_articles(request):
     query = request.GET.get('q', '')
     if query:
@@ -313,7 +316,7 @@ def search_articles(request):
     return JsonResponse({'articles': articles})
 
 ## starting with projets
-
+@login_required
 def admin_projets(request):
     title = 'Projets'
     projets = Projet.objects.all()
@@ -335,6 +338,7 @@ def admin_projets(request):
 
     return render(request, 'admin/projets.html', context)
 
+@login_required
 def admin_projet(request, id):
     
     title = 'Projet'
@@ -348,6 +352,7 @@ def admin_projet(request, id):
     }
     return render(request, 'admin/projets.html', context)
 
+@login_required
 def delete_projet(request, id):
     projet = get_object_or_404(Projet, id=id)
 
@@ -358,7 +363,8 @@ def delete_projet(request, id):
         return HttpResponseRedirect(next_url)
     else:
         return redirect('admin_projets')
-    
+  
+@login_required  
 def create_projet(request):
     title = 'Create'
     submitted = False
@@ -387,6 +393,7 @@ def create_projet(request):
     
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 
+@login_required
 def edit_projet(request, id):
     title = 'Edit'
     submitted = False
@@ -417,6 +424,7 @@ def edit_projet(request, id):
     
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 
+@login_required
 def add_projet(request, id, art):
     article = get_object_or_404(Article, id=id)
     projet = Projet.objects.get(id=art)
@@ -427,17 +435,20 @@ def add_projet(request, id, art):
         return HttpResponseRedirect(next_url)
     else:
         return redirect('admin_article', id=id)
-    
+
+@login_required
 def get_reports(request):
     reports = Article.objects.filter(categories='Rapport')
     reports_data = list(reports.values())  
     return JsonResponse(reports_data, safe=False)
 
+@login_required
 def delete_report(request, id):
     report = get_object_or_404(Article, id=id)
     report.delete()
     return redirect('home')
 
+@login_required
 def add_bailleur(request):
     if request.method == 'POST':
         form = 'PartenaireForm(request.POST, request.FILES)'
@@ -448,6 +459,7 @@ def add_bailleur(request):
         form = 'PartenaireForm()'
     return render(request, 'add_bailleur.html', {'form': form})
 
+@login_required
 def download_report(request, id):
     report = get_object_or_404(Article, id=id)
     if not report.document:
@@ -459,6 +471,7 @@ def download_report(request, id):
     response['Content-Disposition'] = f"attachment; filename={filename}"
     return response
 
+@login_required
 def delete_bailleur(request, id, bailleur_id):
     projet = get_object_or_404(Projet, id=id)
     bailleur = get_object_or_404(Partenaire, id=bailleur_id)
@@ -469,12 +482,15 @@ def delete_bailleur(request, id, bailleur_id):
     else:
         return redirect('projet' , id)
 
+@login_required
 def create_newsletters(request):
     return render(request, 'admin/create_newsletter.html')
 
+@login_required
 def newsletters(request):
     return render(request, 'admin/newsletter.html')
 
+@login_required
 def create_donation(request):
     if request.method == 'POST':
         name = request.POST.get('name')
@@ -493,39 +509,46 @@ def create_donation(request):
             'montant': montant,
             'paypal_button': True
         })
-        
+
+@login_required       
 def view_donations(request):
     title = 'Donations'
     donations = Donation.objects.all()
     return render(request, 'admin/donations.html', {'donations': donations, 'title': title})
 
+@login_required
 def view_donation(request, id):
     title = 'Donation'
     donation = get_object_or_404(Donation, id=id)
     return render(request, 'admin/donations.html', {'donation': donation, 'title':title})
 
+@login_required
 def validate_donation(request, id):
     donation = get_object_or_404(Donation, id=id)
     donation.valide = True
     donation.save()
     return redirect('donation', id=id)
 
+@login_required
 def unvalidate_donation(request, id):
     donation = get_object_or_404(Donation, id=id)
     donation.valide = False
     donation.save()
     return redirect('donation', id=id)
 
+@login_required
 def valide_donations(request):
     title = 'Donations'
     donations = Donation.objects.filter(valide=True)
     return render(request, 'admin/donations.html', {'donations': donations, 'title': title})
 
+@login_required
 def unvalide_donations(request):
     title = 'Donations'
     donations = Donation.objects.filter(valide=False)
     return render(request, 'admin/donations.html', {'donations': donations, 'title': title})
 
+@login_required
 def create_partenaire(request):
     title = 'Create'
     submitted = False
@@ -549,6 +572,7 @@ def create_partenaire(request):
     
     return render(request, 'admin/bailleurs.html', {'title': title, 'form': form, 'submitted': submitted})
 
+@login_required
 def edit_partenaire(request, id):
     title = 'Edit'
     submitted = False
@@ -573,12 +597,14 @@ def edit_partenaire(request, id):
     
     return render(request, 'admin/bailleurs.html', {'title': title, 'form': form, 'submitted': submitted})
 
+@login_required
 def partenaires(request):
     title = 'Bailleurs'
     bailleurs = Partenaire.objects.all()
     
     return render(request, 'admin/bailleurs.html', {'title': title, 'bailleurs': bailleurs})
 
+@login_required
 def delete_partenaire(request, id):
     title = 'Delete'
     bailleur = get_object_or_404(Partenaire, id=id)
