@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.contrib.auth.decorators import login_required
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
@@ -16,6 +17,7 @@ from django.utils.timezone import make_aware
 
 today = make_aware(datetime.today()) if settings.USE_TZ else datetime.today()
 
+@login_required
 def job_offers(request):
     offers_list = JobOffer.objects.filter(categorie='Emploi').order_by('-dateEmission')  # Order by date descending
     paginator = Paginator(offers_list, 10)
@@ -37,6 +39,7 @@ def job_offers(request):
     }
     return render(request, 'admin/job_offer.html', context)
 
+@login_required
 def job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
     quest = offer.questions
@@ -46,18 +49,21 @@ def job_offer(request, id):
     candidatures = JobSubmission.objects.filter(jobOffer=offer)
     return render(request, 'admin/job_offer.html', {'offer': offer, 'title': title, 'cat': cat, 'candidatures': candidatures, 'questions': questions}) 
 
+@login_required
 def archive_job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
     offer.archived()
     offer.save()
     return redirect('admin_job_offer', id=id)
 
+@login_required
 def unarchive_job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
     offer.unarchived()
     offer.save()
     return redirect('admin_job_offer', id=id)
 
+@login_required
 def job_submission_offer(request, id):
     offer = get_object_or_404(JobOffer, id=id)
     submissions_list = JobSubmission.objects.filter(jobOffer=offer)
@@ -70,6 +76,7 @@ def job_submission_offer(request, id):
     title = 'Candidatures'
     return render(request, 'admin/job_offer.html', {'submissions': submissions, 'title': title, 'offre': offer})
 
+@login_required
 def job_submission_offer_accept(request, id):
     offer = get_object_or_404(JobOffer, id=id)
     submissions_list = JobSubmission.objects.filter(jobOffer=offer).filter(status='Accepté')
@@ -82,6 +89,7 @@ def job_submission_offer_accept(request, id):
     title = 'Candidatures'
     return render(request, 'admin/job_offer.html', {'submissions': submissions, 'title': title, 'offre': offer})
 
+@login_required
 def job_submission_offer_delete(request, id):
     offer = get_object_or_404(JobOffer, id=id)
     submissions_list = JobSubmission.objects.filter(jobOffer=offer).filter(status='Refusé')
@@ -94,6 +102,7 @@ def job_submission_offer_delete(request, id):
     title = 'Candidatures'
     return render(request, 'admin/job_offer.html', {'submissions': submissions, 'title': title, 'offre': offer})
 
+@login_required
 def job_submission_offer_attente(request, id):
     offer = get_object_or_404(JobOffer, id=id)
     submissions_list = JobSubmission.objects.filter(jobOffer=offer).filter(status='En attente')
@@ -106,12 +115,14 @@ def job_submission_offer_attente(request, id):
     title = 'Candidatures'
     return render(request, 'admin/job_offer.html', {'submissions': submissions, 'title': title, 'offre': offer})
 
+@login_required
 def job_submission(request, id):
     submission = get_object_or_404(JobSubmission, id=id)
     answer = json.loads(submission.answer)
     title = 'Candidature'
     return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title, 'answer': answer})
 
+@login_required
 def accepter_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'Accepté'
@@ -122,6 +133,7 @@ def accepter_candidature(request, id):
     
     return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title, 'answer': answer})
 
+@login_required
 def refuser_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'Refusé'
@@ -131,6 +143,7 @@ def refuser_candidature(request, id):
     messages.success(request, 'La candidature a été réfusée')
     return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title, 'answer': answer})
 
+@login_required
 def mettre_en_attente_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'En attente'
@@ -140,6 +153,7 @@ def mettre_en_attente_candidature(request, id):
     messages.success(request, 'La candidature a été mis en attente')
     return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title, 'answer': answer})
 
+@login_required
 def job_offer_create(request):
     title = 'Create'
     cat = 'Offre'
@@ -163,6 +177,7 @@ def job_offer_create(request):
     }
     return render(request, 'admin/job_offer_create.html', context)
 
+@login_required
 def job_offer_update(request, id):
     title = 'Edit'
     cat = 'Offre'
@@ -337,6 +352,7 @@ def client_job_offer(request, id):
     }
     return render(request, 'recrutement/job_offer.html', context)
 
+@login_required
 def job_offer_archive(request, id):
     offer = JobOffer.objects.get(id=id)
     offer.archived()
@@ -378,6 +394,7 @@ def volontaire(request, id):
     }
     return render(request, 'recrutement/volontaires.html', context)
 
+@login_required
 def admin_volontaires(request):
     offers_list = JobOffer.objects.filter(categorie='Volontaire').order_by('-dateEmission')
     paginator = Paginator(offers_list, 10)
@@ -399,12 +416,14 @@ def admin_volontaires(request):
     }
     return render(request, 'admin/job_offer.html', context)
 
+@login_required
 def admin_volontaire(request, id):
     offer = get_object_or_404(JobOffer, id=id)
     cat = 'Volontaire'
     title = 'Offre'
     return render(request, 'admin/job_offer.html', {'offer': offer, 'title': title, 'cat': cat})
 
+@login_required
 def volontaire_create(request):
     title = 'Create'
     cat = 'Volontaire'
@@ -428,6 +447,7 @@ def volontaire_create(request):
     }
     return render(request, 'admin/job_offer_create.html', context)
 
+@login_required
 def volontaire_update(request, id):
     title = 'Edit'
     cat = 'Offre'
@@ -472,11 +492,13 @@ def volontaires_submissions(request, id):
     }
     return render(request, 'volontariat/volontaires_submissions.html', context)
 
+@login_required
 def volontaire_delete(request, id):
     offer = JobOffer.objects.get(id=id)
     offer.delete()
     return redirect('admin_volontaires')
 
+@login_required
 def archive_volontaire(request, id):
     offer = JobOffer.objects.get(id=id)
     offer.archived()
