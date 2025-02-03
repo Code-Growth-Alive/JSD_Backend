@@ -2,6 +2,7 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import render, redirect
 from django.contrib.auth import get_user_model, login, logout, authenticate
 from django.core.mail import EmailMessage
+from django.contrib.auth.decorators import login_required
  
 from .forms import UserForm, TestimonyForm
 from .models import User, Testimony
@@ -87,21 +88,25 @@ def create_user(request):
     
     return render(request, 'admin/users.html', {'form': form, 'submitted': submitted, 'title': title})
 
+@login_required
 def admin_users(request):
     title = 'Users'
     users = User.objects.all()
     return render(request, 'admin/users.html', {'users': users, 'title': title})
 
+@login_required
 def admin_user(request, id):
     title = 'User'
     user = User.objects.get(id=id)
     return render(request, 'admin/users.html', {'user': user, 'title': title})
 
+@login_required
 def delete_user(request, id):
     user = User.objects.get(id=id)
     user.delete()
     return redirect('admin_users')
 
+@login_required
 def update(request, id):
     title = 'Update'
     submitted = False
@@ -144,34 +149,39 @@ def change_password(request):
     
     return render(request, 'admin/users.html', context)
 
-
+@login_required
 def testimonies(request):
     title = 'Testimonies'
     testimonies = Testimony.objects.all()
     return render(request, 'admin/testimonies.html', {'testimonies': testimonies, 'title': title})
 
+@login_required
 def testimony(request, id):
     title = 'Testimony'
     testimony = Testimony.objects.get(id=id)
     return render(request, 'admin/testimonies.html', {'testimony': testimony, 'title': title})
 
+@login_required
 def validate_testimony(request, id):
     testimony = Testimony.objects.get(id=id)
     testimony.validate = True
     testimony.save()
     return redirect('admin_testimonies')
 
+@login_required
 def delete_testimony(request, id):
     testimony = Testimony.objects.get(id=id)
     testimony.delete()
     return redirect('admin_testimonies')
 
+@login_required
 def unvalidate_testimony(request, id):
     testimony = Testimony.objects.get(id=id)
     testimony.validate = False
     testimony.save()
     return redirect('admin_testimonies')
 
+@login_required
 def create_testimony(request):
     title = 'Create'
     error = ''
