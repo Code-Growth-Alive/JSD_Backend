@@ -17,7 +17,6 @@ dist/
 build/
 db_sqlite3
 env/
-media/
 staticfiles/
 
 

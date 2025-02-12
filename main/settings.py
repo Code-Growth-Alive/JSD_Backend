@@ -191,7 +191,7 @@ AUTH_USER_MODEL = "user.User"
 LOGIN_URL = "login"
 LOGOUT_URL = "logout"
 
-"""
+
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -210,6 +210,6 @@ LOGGING = {
         },
     },
 }
-"""
+
 
 CSRF_COOKIE_SECURE = False
