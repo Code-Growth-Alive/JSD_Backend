@@ -10,11 +10,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 
-with open("./secret_key.txt") as f:
-    SECRET_KEY = f.read().strip()
+# Secret key: DJANGO_SECRET_KEY env var, else an untracked secret_key.txt next to
+# manage.py (legacy server setup), else an insecure development-only key.
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
+if not SECRET_KEY and os.path.exists(BASE_DIR / "secret_key.txt"):
+    with open(BASE_DIR / "secret_key.txt") as f:
+        SECRET_KEY = f.read().strip()
+if not SECRET_KEY:
+    SECRET_KEY = "django-insecure-dev-only-change-me"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '10.0.0.64', 'jsdgrandslacs.org', 'www.jsdgrandslacs.org']
 
@@ -88,7 +94,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'jsdgrandslacs_db',         
         'USER': 'jsdgrandslacs_user',              
-        'PASSWORD': 'passworddatabase',      
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),      
         'HOST': 'localhost',           
         'PORT': '3306',                
         'OPTIONS': {
@@ -185,7 +191,7 @@ EMAIL_PORT = 465
 EMAIL_USE_TLS = False  
 EMAIL_USE_SSL = True  
 EMAIL_HOST_USER = 'newsletter@jsdgrandslacs.org' 
-EMAIL_HOST_PASSWORD = 'newsletter2024'
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 
 AUTH_USER_MODEL = "user.User"
 LOGIN_URL = "login"
